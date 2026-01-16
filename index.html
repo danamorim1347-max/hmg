@@ -3,41 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Master Burger Pro | Sistema Delivery Hamburgueria</title>
+    <title>Hamburgueria | Sistema Delivery</title>
     
     <!-- PWA Meta Tags -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#d97706">
-    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Master%20Burger%20Pro%22%2C%22short_name%22%3A%22BurgerApp%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23ffffff%22%2C%22theme_color%22%3A%22%23d97706%22%7D">
+    <meta name="theme-color" content="#f97316">
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Hamburgueria%22%2C%22short_name%22%3A%22BurgerApp%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23ffffff%22%2C%22theme_color%22%3A%22%23f97316%22%7D">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Bebas+Neue&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #fef3c7; -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #fff7ed; -webkit-tap-highlight-color: transparent; overflow-x: hidden; font-size: 14px; }
         .font-bebas { font-family: 'Bebas Neue', cursive; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .hidden { display: none !important; }
-        .tab-active { background-color: #d97706 !important; color: white !important; font-weight: 800; border-radius: 12px; }
-        .cat-active { background-color: #1f2937 !important; color: #fbbf24 !important; border-color: #1f2937 !important; }
+        .tab-active { background-color: #f97316 !important; color: white !important; font-weight: 800; border-radius: 12px; }
+        .cat-active { background-color: #1f2937 !important; color: #fb923c !important; border-color: #1f2937 !important; }
         
         /* Banner Visual Hamburgueria */
-        .header-banner { position: relative; width: 100%; height: 210px; overflow: hidden; background: linear-gradient(45deg, #1f2937 0%, #92400e 100%); }
+        .header-banner { position: relative; width: 100%; height: 210px; overflow: hidden; background: linear-gradient(45deg, #1f2937 0%, #c2410c 100%); }
         .header-banner img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; }
-        .header-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 25px 20px; background: linear-gradient(to top, #fef3c7 5%, rgba(31,41,55,0.9) 60%, transparent); }
+        .header-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 25px 20px; background: linear-gradient(to top, #fff7ed 5%, rgba(31,41,55,0.9) 60%, transparent); }
 
         /* Status das Comandas - Tema Hamburgueria */
-        .status-Novo { border-left: 12px solid #dc2626 !important; background-color: #fef2f2; }
-        .status-Preparando { border-left: 12px solid #d97706 !important; background-color: #fffbeb; }
+        .status-Novo { border-left: 12px solid #f97316 !important; background-color: #fff7ed; }
+        .status-Preparando { border-left: 12px solid #ea580c !important; background-color: #fff7ed; }
+        .status-Assando { border-left: 12px solid #d97706 !important; background-color: #fffbeb; }
         .status-Pronto { border-left: 12px solid #16a34a !important; background-color: #f0fdf4; }
         .status-Saiu { border-left: 12px solid #2563eb !important; background-color: #eff6ff; }
         .status-Finalizado { border-left: 12px solid #7c3aed !important; background-color: #faf5ff; opacity: 0.7; }
         .status-Cancelado { border-left: 12px solid #6b7280 !important; background-color: #f3f4f6; opacity: 0.5; }
 
         @media print {
-            header, nav, main, #cart-fixed, #modal-checkout, #modal-montador, #view-admin, #view-login, button, select, i { display: none !important; }
+            header, nav, main, #cart-fixed, #modal-checkout, #modal-montador-pizza, #view-admin, #view-login, button, select, i { display: none !important; }
             #secao-impressao { display: block !important; position: absolute; left: 0; top: 0; width: 100% !important; background: white; padding: 0; margin: 0; }
         }
 
@@ -54,27 +55,87 @@
         @keyframes dots { 0%, 20% { content: '.'; } 40% { content: '..'; } 60%, 100% { content: '...'; } }
         
         /* Estado inicial */
-        #initial-loading { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #fef3c7; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 9999; }
+        #initial-loading { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #fff7ed; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 9999; }
         
         /* Efeitos especiais hamburgueria */
-        .burger-shadow { box-shadow: 0 4px 20px rgba(217, 119, 6, 0.15); }
-        .burger-gradient { background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%); }
-        .text-burger { color: #92400e; }
-        .bg-burger-light { background-color: #fffbeb; }
-        .border-burger { border-color: #fbbf24; }
+        .burger-shadow { box-shadow: 0 4px 20px rgba(249, 115, 22, 0.15); }
+        .burger-gradient { background: linear-gradient(135deg, #fb923c 0%, #f97316 100%); }
+        .text-burger { color: #c2410c; }
+        .bg-burger-light { background-color: #fff7ed; }
+        .border-burger { border-color: #fb923c; }
         
         /* Cursor pointers */
         .clickable { cursor: pointer; }
         .clickable:hover { transform: translateY(-2px); transition: transform 0.2s; }
+        
+        /* Tamanhos de hamburger */
+        .tamanho-option { transition: all 0.3s; }
+        .tamanho-option:hover { transform: scale(1.05); }
+        .tamanho-selected { background-color: #f97316 !important; color: white !important; border-color: #f97316 !important; }
+        
+        /* Modal montador burger */
+        .borda-burger { border: 3px dashed #fdba74; }
+        
+        /* Textos ajustados */
+        .text-xs { font-size: 0.7rem !important; }
+        .text-sm { font-size: 0.8rem !important; }
+        .text-lg { font-size: 1rem !important; }
+        
+        /* Ajustar espaçamentos */
+        .space-y-4 > * + * { margin-top: 12px !important; }
+        .space-y-2 > * + * { margin-top: 6px !important; }
+        
+        /* Ajustar botões */
+        button i.fas { font-size: 12px !important; }
+        
+        /* Layout otimizado para mobile */
+        @media (max-width: 640px) {
+            .header-banner { height: 180px !important; }
+            .header-overlay { padding: 15px !important; }
+            #cli-nome { font-size: 1.75rem !important; }
+            #cli-status-loja { font-size: 8px !important; padding: 3px 10px !important; margin-top: 1px !important; }
+            #cardapio > div { padding: 12px !important; gap: 12px !important; margin-bottom: 8px !important; }
+            #cardapio .w-20 { width: 60px !important; height: 60px !important; }
+            button:not(.switch) { padding: 12px !important; }
+            #filtros { padding: 10px 15px !important; }
+            #filtros button { padding: 6px 12px !important; font-size: 9px !important; }
+            #cart-fixed button { padding: 12px 16px !important; font-size: 10px !important; }
+            #modal-checkout, #modal-carrinho { padding: 20px !important; }
+            #modal-checkout h2, #modal-carrinho h2 { font-size: 1.25rem !important; }
+            input, select { padding: 12px !important; font-size: 14px !important; }
+            #view-admin { padding-bottom: 10px !important; }
+            .flex-1.p-4 { padding: 12px 8px !important; font-size: 8px !important; }
+            #modal-montador-burger { padding: 15px !important; }
+            .tamanho-option { padding: 10px !important; }
+            #promocao-container div { padding: 12px !important; }
+            #cart-fixed { bottom: 10px !important; padding: 0 10px !important; }
+            #cart-fixed button { padding: 10px 14px !important; font-size: 9px !important; border-radius: 20px !important; }
+            #modal-checkout .max-h-\[94vh\] { max-height: 85vh !important; }
+            #carrinho-itens-list > div { padding: 10px !important; margin-bottom: 6px !important; }
+            #modal-montador-burger .mb-6 { margin-bottom: 15px !important; }
+            #lista-sabores > div, #lista-paes > div, #lista-adicionais-burger > div { padding: 10px !important; margin-bottom: 5px !important; }
+        }
+        
+        @media (max-width: 360px) {
+            .header-banner { height: 150px !important; }
+            #cli-nome { font-size: 1.5rem !important; }
+            #lista-tamanhos-burger { grid-template-columns: repeat(2, 1fr) !important; }
+            button[onclick="abrirMontadorBurger()"] { padding: 10px !important; font-size: 10px !important; }
+            #cardapio > div { padding: 10px !important; gap: 10px !important; }
+        }
+        
+        /* Ajustes gerais para telas pequenas */
+        #view-cliente, #view-admin, #view-acompanhar { max-width: 100% !important; padding-left: 0; padding-right: 0; }
+        header.p-4 { padding: 12px !important; }
     </style>
 </head>
 <body class="flex justify-center">
     <!-- Loading inicial -->
-    <div id="initial-loading" class="bg-amber-50">
+    <div id="initial-loading" class="bg-orange-50">
         <div class="text-center">
             <div class="text-4xl mb-4">🍔</div>
-            <h2 class="text-xl font-bebas text-amber-800 mb-2">MASTER BURGER PRO</h2>
-            <div class="text-amber-600 text-sm">Inicializando sistema de delivery...</div>
+            <h2 class="text-xl font-bebas text-orange-800 mb-2">HAMBURGUERIA</h2>
+            <div class="text-orange-600 text-sm">Inicializando sistema de delivery...</div>
         </div>
     </div>
 
@@ -88,9 +149,9 @@
     <!-- [MODAL LOGIN ADM] -->
     <div id="view-login" class="hidden fixed inset-0 bg-black/95 z-[150] flex items-center justify-center p-6 backdrop-blur-sm">
         <div class="bg-white w-full max-w-sm p-8 rounded-[40px] text-center shadow-2xl">
-            <h2 class="text-2xl font-bebas uppercase mb-6 text-amber-600">Login Master</h2>
-            <input id="login-pass" type="password" placeholder="Senha ADM" class="w-full p-4 bg-amber-50 rounded-2xl border-none outline-none mb-4 text-center font-bold tracking-widest focus:ring-2 focus:ring-amber-500">
-            <button onclick="processarLogin()" class="w-full bg-amber-600 text-white p-4 rounded-2xl font-black uppercase shadow-lg hover:bg-amber-700 transition">Entrar no Painel</button>
+            <h2 class="text-2xl font-bebas uppercase mb-6 text-orange-600">Login Master</h2>
+            <input id="login-pass" type="password" placeholder="Senha ADM" class="w-full p-4 bg-orange-50 rounded-2xl border-none outline-none mb-4 text-center font-bold tracking-widest focus:ring-2 focus:ring-orange-500">
+            <button onclick="processarLogin()" class="w-full bg-orange-600 text-white p-4 rounded-2xl font-black uppercase shadow-lg hover:bg-orange-700 transition">Entrar no Painel</button>
             <button onclick="fecharLogin()" class="mt-4 text-gray-400 text-xs font-bold uppercase underline">Voltar</button>
         </div>
     </div>
@@ -98,12 +159,12 @@
     <!-- [RASTREIO CLIENTE] -->
     <div id="view-acompanhar" class="hidden w-full max-w-md min-h-screen p-6 text-center bg-white">
         <div class="py-10">
-            <h2 class="text-2xl font-bebas text-amber-600 mb-6 uppercase">Acompanhe Seu Pedido</h2>
-            <div id="box-status-cliente" class="py-16 px-4 rounded-[40px] border-4 border-double mb-8 transition-all duration-500 shadow-inner bg-amber-50">
+            <h2 class="text-2xl font-bebas text-orange-600 mb-6 uppercase">Acompanhe Seu Pedido</h2>
+            <div id="box-status-cliente" class="py-16 px-4 rounded-[40px] border-4 border-double mb-8 transition-all duration-500 shadow-inner bg-orange-50">
                 <h3 id="rastreio-status" class="text-3xl font-bebas uppercase text-gray-800">---</h3>
-                <div id="rastreio-tempo" class="text-sm text-amber-600 mt-2">Tempo estimado: 30-40 min</div>
+                <div id="rastreio-tempo" class="text-sm text-orange-600 mt-2">Tempo estimado: 40-50 min</div>
             </div>
-            <button onclick="location.reload()" class="w-full bg-gray-900 text-amber-400 p-5 rounded-2xl font-black shadow-lg uppercase hover:bg-black transition">🔄 Atualizar Status</button>
+            <button onclick="location.reload()" class="w-full bg-gray-900 text-orange-400 p-5 rounded-2xl font-black shadow-lg uppercase hover:bg-black transition">🔄 Atualizar Status</button>
             <button onclick="location.href=location.pathname" class="mt-8 text-gray-400 font-bold text-xs uppercase underline">Fazer novo pedido</button>
         </div>
     </div>
@@ -113,11 +174,11 @@
         <header class="header-banner">
             <img id="cli-logo" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&auto=format&fit=crop&q=80" alt="Hamburgueria">
             <div class="header-overlay">
-                <h1 id="cli-nome" class="text-3xl font-bebas uppercase text-white tracking-wider drop-shadow-lg">MASTER BURGER</h1>
-                <div id="cli-status-loja" class="inline-block px-4 py-1.5 rounded-full text-[9px] font-black mt-2 border border-amber-300 uppercase italic backdrop-blur-md text-amber-300">● ABERTO AGORA</div>
-                <div class="text-xs text-amber-200 mt-1">Entrega 30-40 min • Pedido mínimo R$ 25</div>
+                <h1 id="cli-nome" class="text-3xl font-bebas uppercase text-white tracking-wider drop-shadow-lg">HAMBURGUERIA</h1>
+                <div id="cli-status-loja" class="inline-block px-4 py-1.5 rounded-full text-[9px] font-black mt-2 border border-orange-300 uppercase italic backdrop-blur-md text-orange-300">● ABERTO AGORA</div>
+                <div class="text-xs text-orange-200 mt-1">Entrega 40-50 min • Pedido mínimo R$ 35</div>
             </div>
-            <button onclick="abrirLogin()" class="absolute top-6 right-6 text-amber-200 text-xl hover:text-white transition"><i class="fas fa-cog"></i></button>
+            <button onclick="abrirLogin()" class="absolute top-6 right-6 text-orange-200 text-xl hover:text-white transition"><i class="fas fa-cog"></i></button>
         </header>
 
         <!-- Promoção em Destaque -->
@@ -126,19 +187,19 @@
         </div>
 
         <div class="px-5 mt-4 relative z-10">
-            <button onclick="abrirMontador()" class="w-full burger-gradient text-white p-5 rounded-[25px] font-black text-[11px] uppercase shadow-xl flex justify-between items-center active:scale-95 transition">
-                <span>🎯 MONTAR BURGER PERSONALIZADO</span>
+            <button onclick="abrirMontadorBurger()" class="w-full burger-gradient text-white p-5 rounded-[25px] font-black text-[11px] uppercase shadow-xl flex justify-between items-center active:scale-95 transition">
+                <span>🎯 MONTAR HAMBURGER PERSONALIZADO</span>
                 <i class="fas fa-plus bg-white/20 p-2 rounded-lg"></i>
             </button>
         </div>
 
-        <nav id="filtros" class="flex gap-2 p-5 overflow-x-auto no-scrollbar sticky top-0 z-20 bg-white/95 backdrop-blur-sm mt-2 border-b border-amber-50"></nav>
+        <nav id="filtros" class="flex gap-2 p-5 overflow-x-auto no-scrollbar sticky top-0 z-20 bg-white/95 backdrop-blur-sm mt-2 border-b border-orange-50"></nav>
         <main id="cardapio" class="px-5 space-y-3 mt-2 text-black"></main>
 
         <div id="cart-fixed" class="fixed bottom-6 left-0 right-0 px-6 hidden z-30 flex justify-center">
-            <button onclick="abrirCarrinho()" class="w-full max-w-md bg-gray-900 text-amber-400 py-5 rounded-[25px] font-black flex justify-between px-8 shadow-2xl items-center border-b-4 border-amber-600 transition active:scale-95">
+            <button onclick="abrirCarrinho()" class="w-full max-w-md bg-gray-900 text-orange-400 py-5 rounded-[25px] font-black flex justify-between px-8 shadow-2xl items-center border-b-4 border-orange-600 transition active:scale-95">
                 <span class="text-xs uppercase tracking-widest">Ver Carrinho</span>
-                <span id="cart-total-display" class="bg-amber-600 text-white px-3 py-1 rounded-lg text-sm font-black italic">R$ 0,00</span>
+                <span id="cart-total-display" class="bg-orange-600 text-white px-3 py-1 rounded-lg text-sm font-black italic">R$ 0,00</span>
             </button>
         </div>
     </div>
@@ -146,41 +207,41 @@
     <!-- [MODAL CHECKOUT] -->
     <div id="modal-checkout" class="fixed inset-0 bg-black/80 z-50 hidden flex items-end justify-center">
         <div class="bg-white w-full max-w-md rounded-t-[45px] p-7 space-y-4 max-h-[94vh] overflow-y-auto shadow-2xl text-black">
-            <div class="flex justify-between items-center font-bebas uppercase text-xl text-amber-600"><h2>Finalizar Pedido</h2><button onclick="fecharCheckout()" class="text-2xl text-gray-300">✕</button></div>
+            <div class="flex justify-between items-center font-bebas uppercase text-xl text-orange-600"><h2>Finalizar Pedido</h2><button onclick="fecharCheckout()" class="text-2xl text-gray-300">✕</button></div>
             
-            <div class="grid grid-cols-3 gap-2 p-1 bg-amber-50 rounded-2xl">
-                <button onclick="setModoConsumo('delivery')" id="btn-m-delivery" class="p-3 text-[9px] font-black rounded-xl bg-white shadow-sm border border-amber-200 text-black uppercase">Delivery</button>
+            <div class="grid grid-cols-3 gap-2 p-1 bg-orange-50 rounded-2xl">
+                <button onclick="setModoConsumo('delivery')" id="btn-m-delivery" class="p-3 text-[9px] font-black rounded-xl bg-white shadow-sm border border-orange-200 text-black uppercase">Delivery</button>
                 <button onclick="setModoConsumo('retirada')" id="btn-m-retirada" class="p-3 text-[9px] font-black rounded-xl text-gray-400 uppercase">Retirada</button>
                 <button onclick="setModoConsumo('local')" id="btn-m-local" class="p-3 text-[9px] font-black rounded-xl text-gray-400 uppercase tracking-tighter">No Local</button>
             </div>
 
-            <div id="checkout-itens-list" class="bg-amber-50 p-4 rounded-3xl border border-amber-100 space-y-2 text-[10px] font-bold text-gray-600 italic">
+            <div id="checkout-itens-list" class="bg-orange-50 p-4 rounded-3xl border border-orange-100 space-y-2 text-[10px] font-bold text-gray-600 italic">
                 <!-- Itens do carrinho serão listados aqui -->
             </div>
 
             <div class="space-y-2.5">
-                <input id="f-nome" type="text" placeholder="Seu Nome Completo" class="w-full p-4 bg-amber-50 rounded-2xl border-none outline-none font-bold text-sm shadow-inner">
-                <input id="f-whatsapp" type="tel" placeholder="WhatsApp (Ex: 85999999999)" class="w-full p-4 bg-amber-50 rounded-2xl border-none outline-none font-bold text-sm shadow-inner">
+                <input id="f-nome" type="text" placeholder="Seu Nome Completo" class="w-full p-4 bg-orange-50 rounded-2xl border-none outline-none font-bold text-sm shadow-inner">
+                <input id="f-whatsapp" type="tel" placeholder="WhatsApp (Ex: 85999999999)" class="w-full p-4 bg-orange-50 rounded-2xl border-none outline-none font-bold text-sm shadow-inner">
                 
                 <div id="area-gps-cli" class="space-y-2">
-                    <button id="btn-gps-cli" onclick="obterGPSCliente()" class="w-full bg-gray-900 text-amber-400 p-4 rounded-2xl text-[10px] font-black uppercase shadow-lg tracking-widest italic">📍 CALCULAR FRETE POR GPS *</button>
+                    <button id="btn-gps-cli" onclick="obterGPSCliente()" class="w-full bg-gray-900 text-orange-400 p-4 rounded-2xl text-[10px] font-black uppercase shadow-lg tracking-widest italic">📍 CALCULAR FRETE POR GPS *</button>
                     <div id="res-km" class="hidden bg-green-50 p-3 rounded-2xl flex justify-between text-[10px] font-black text-green-700 border border-green-100"><span id="dist-txt">0.0 km</span><span id="taxa-txt">R$ 0,00</span></div>
                     <div class="grid grid-cols-4 gap-2">
-                        <input id="f-rua" type="text" placeholder="Rua" class="col-span-3 p-4 bg-amber-50 rounded-2xl outline-none text-sm">
-                        <input id="f-num" type="text" placeholder="Nº" class="col-span-1 p-4 bg-amber-50 rounded-2xl outline-none text-center text-sm shadow-inner">
+                        <input id="f-rua" type="text" placeholder="Rua" class="col-span-3 p-4 bg-orange-50 rounded-2xl outline-none text-sm">
+                        <input id="f-num" type="text" placeholder="Nº" class="col-span-1 p-4 bg-orange-50 rounded-2xl outline-none text-center text-sm shadow-inner">
                     </div>
-                    <input id="f-bairro" type="text" placeholder="Bairro" class="w-full p-4 bg-amber-50 rounded-2xl outline-none text-sm shadow-inner">
+                    <input id="f-bairro" type="text" placeholder="Bairro" class="w-full p-4 bg-orange-50 rounded-2xl outline-none text-sm shadow-inner">
                 </div>
                 
-                <input id="f-comp" type="text" placeholder="Ponto de referência / Apartamento / Obs" class="w-full p-4 bg-amber-50 rounded-2xl outline-none text-sm shadow-inner">
+                <input id="f-comp" type="text" placeholder="Ponto de referência / Apartamento / Obs" class="w-full p-4 bg-orange-50 rounded-2xl outline-none text-sm shadow-inner">
 
                 <div class="flex gap-2">
-                    <input id="f-cupom" type="text" placeholder="Código Cupom" class="flex-1 p-4 bg-amber-50 rounded-2xl outline-none text-sm uppercase font-black shadow-inner">
-                    <button onclick="aplicarCupom()" class="bg-amber-200 text-amber-800 px-4 rounded-2xl font-black text-[10px] uppercase tracking-tighter hover:bg-amber-300 transition">Validar</button>
+                    <input id="f-cupom" type="text" placeholder="Código Cupom" class="flex-1 p-4 bg-orange-50 rounded-2xl outline-none text-sm uppercase font-black shadow-inner">
+                    <button onclick="aplicarCupom()" class="bg-orange-200 text-orange-800 px-4 rounded-2xl font-black text-[10px] uppercase tracking-tighter hover:bg-orange-300 transition">Validar</button>
                 </div>
 
-                <select id="f-pag" onchange="document.getElementById('div-troco').classList.toggle('hidden', this.value!='Dinheiro')" class="w-full p-4 bg-amber-50 rounded-2xl font-bold border text-sm">
-                    <option value="Pix">Pix (5% OFF)</option>
+                <select id="f-pag" class="w-full p-4 bg-orange-50 rounded-2xl font-bold border text-sm">
+                    <option value="Pix">Pix</option>
                     <option value="Cartão">Cartão Débito/Crédito</option>
                     <option value="Dinheiro">Dinheiro</option>
                 </select>
@@ -189,31 +250,33 @@
 
             <div class="bg-gray-900 text-white p-6 rounded-[35px] shadow-xl font-black italic uppercase">
                 <div id="div-desconto-txt" class="hidden flex justify-between text-[10px] text-green-400 mb-1"><span>Desconto Aplicado:</span><span id="txt-val-cupom">- R$ 0,00</span></div>
-                <div class="flex justify-between text-2xl text-amber-400 tracking-tighter"><span>Total Final:</span><span id="res-total">R$ 0,00</span></div>
-                <div class="text-[10px] text-amber-300 mt-2">✓ Entrega 30-40 min ✓ Pedido mínimo R$ 25</div>
+                <div class="flex justify-between text-2xl text-orange-400 tracking-tighter"><span>Total Final:</span><span id="res-total">R$ 0,00</span></div>
+                <div class="text-[10px] text-orange-300 mt-2">✓ Entrega 40-50 min ✓ Pedido mínimo R$ 35</div>
             </div>
             <button onclick="enviarPedido()" id="btn-final-zap" class="w-full bg-green-600 text-white py-6 rounded-[25px] font-black uppercase tracking-widest border-b-4 border-green-800 shadow-xl transition-all active:scale-95 hover:bg-green-700">🚀 FINALIZAR PEDIDO NO WHATSAPP</button>
         </div>
     </div>
 
     <!-- [PAINEL ADM] -->
-    <div id="view-admin" class="hidden w-full max-w-4xl mx-auto min-h-screen pb-20 bg-amber-50">
-        <header class="bg-gray-900 text-amber-400 p-4 flex justify-between items-center sticky top-0 z-50">
-            <h1 class="font-bebas text-amber-400 uppercase tracking-tighter text-xl">PAINEL MASTER BURGER</h1>
-            <button onclick="sairAdmin()" class="text-[9px] font-bold border border-amber-400 text-amber-400 px-3 py-1 rounded-full uppercase hover:bg-amber-400 hover:text-gray-900 transition">Sair</button>
+    <div id="view-admin" class="hidden w-full max-w-4xl mx-auto min-h-screen pb-20 bg-orange-50">
+        <header class="bg-gray-900 text-orange-400 p-4 flex justify-between items-center sticky top-0 z-50">
+            <h1 class="font-bebas text-orange-400 uppercase tracking-tighter text-xl">PAINEL HAMBURGUERIA</h1>
+            <button onclick="sairAdmin()" class="text-[9px] font-bold border border-orange-400 text-orange-400 px-3 py-1 rounded-full uppercase hover:bg-orange-400 hover:text-gray-900 transition">Sair</button>
         </header>
-        <div class="flex bg-white border-b border-amber-200 sticky top-14 z-40 overflow-x-auto no-scrollbar shadow-sm">
+        <div class="flex bg-white border-b border-orange-200 sticky top-14 z-40 overflow-x-auto no-scrollbar shadow-sm">
             <button onclick="switchTab('pedidos')" id="tab-pedidos" class="flex-1 p-4 font-bold text-[9px] tab-active uppercase">📋 Pedidos</button>
             <button onclick="switchTab('produtos')" id="tab-produtos" class="flex-1 p-4 font-bold text-[9px] uppercase text-gray-400">🍔 Cardápio</button>
             <button onclick="switchTab('categorias')" id="tab-categorias" class="flex-1 p-4 font-bold text-[9px] uppercase text-gray-400">📁 Categorias</button>
             <button onclick="switchTab('cupons')" id="tab-cupons" class="flex-1 p-4 font-bold text-[9px] uppercase text-gray-400">🎫 Cupons</button>
             <button onclick="switchTab('config')" id="tab-config" class="flex-1 p-4 font-bold text-[9px] uppercase whitespace-nowrap tracking-tighter text-gray-400">⚙️ Config</button>
             <button onclick="switchTab('promocoes')" id="tab-promocoes" class="flex-1 p-4 font-bold text-[9px] uppercase text-gray-400">🔥 Promoções</button>
+            <button onclick="switchTab('tamanhos')" id="tab-tamanhos" class="flex-1 p-4 font-bold text-[9px] uppercase text-gray-400">📏 Tamanhos</button>
+            <button onclick="switchTab('especiais')" id="tab-especiais" class="flex-1 p-4 font-bold text-[9px] uppercase whitespace-nowrap tracking-tighter text-gray-400">🔧 Especiais</button>
         </div>
         <div id="adm-content" class="p-4 space-y-4">
             <div id="sec-pedidos" class="space-y-4 text-black">
                 <div class="text-center py-10">
-                    <div class="text-amber-400">Carregando pedidos...</div>
+                    <div class="text-orange-400">Carregando pedidos...</div>
                 </div>
             </div>
             <div id="sec-produtos" class="hidden space-y-4 text-black"></div>
@@ -221,33 +284,35 @@
             <div id="sec-cupons" class="hidden space-y-4 text-black"></div>
             <div id="sec-config" class="hidden space-y-4 text-black"></div>
             <div id="sec-promocoes" class="hidden space-y-4 text-black"></div>
+            <div id="sec-tamanhos" class="hidden space-y-4 text-black"></div>
+            <div id="sec-especiais" class="hidden space-y-4 text-black"></div>
         </div>
     </div>
 
     <!-- [MODAL EDIÇÃO PRODUTO] -->
     <div id="modal-editar-prod" class="fixed inset-0 bg-black/80 z-[110] hidden flex items-center justify-center p-4 backdrop-blur-sm">
         <div class="bg-white w-full max-w-md p-6 rounded-[40px] shadow-2xl space-y-4 text-black">
-            <div class="flex justify-between items-center font-bebas uppercase text-sm text-amber-600"><h2>Editar Produto</h2><button onclick="fecharModalEditar()">✕</button></div>
+            <div class="flex justify-between items-center font-bebas uppercase text-sm text-orange-600"><h2>Editar Produto</h2><button onclick="fecharModalEditar()">✕</button></div>
             <input id="edit-n" type="text" placeholder="Nome" class="w-full p-3 border rounded-xl text-sm font-bold">
             <input id="edit-d" type="text" placeholder="Descrição" class="w-full p-3 border rounded-xl text-sm">
             <div class="flex gap-2">
                 <input id="edit-p" type="number" step="0.01" placeholder="Preço" class="flex-1 p-3 border rounded-xl text-sm font-black">
-                <select id="edit-c" class="flex-1 p-3 border rounded-xl text-sm font-bold text-amber-600"></select>
+                <select id="edit-c" class="flex-1 p-3 border rounded-xl text-sm font-bold text-orange-600"></select>
             </div>
             <input id="edit-i" type="text" placeholder="URL da Imagem" class="w-full p-3 border rounded-xl text-sm">
-            <div class="flex justify-between items-center p-3 bg-amber-50 rounded-xl border text-[10px] font-black uppercase">
+            <div class="flex justify-between items-center p-3 bg-orange-50 rounded-xl border text-[10px] font-black uppercase">
                 <span>Disponível?</span>
                 <label class="switch"><input type="checkbox" id="edit-disp"><span class="slider"></span></label>
             </div>
             <input id="edit-id-hidden" type="hidden">
-            <button onclick="salvarEdicaoFinal()" class="w-full bg-amber-600 text-white p-4 rounded-2xl font-black uppercase text-xs shadow-lg hover:bg-amber-700 transition">Confirmar</button>
+            <button onclick="salvarEdicaoFinal()" class="w-full bg-orange-600 text-white p-4 rounded-2xl font-black uppercase text-xs shadow-lg hover:bg-orange-700 transition">Confirmar</button>
         </div>
     </div>
 
     <!-- [MODAL EDIÇÃO PROMOÇÃO] -->
     <div id="modal-editar-promocao" class="fixed inset-0 bg-black/80 z-[110] hidden flex items-center justify-center p-4 backdrop-blur-sm">
         <div class="bg-white w-full max-w-md p-6 rounded-[40px] shadow-2xl space-y-4 text-black">
-            <div class="flex justify-between items-center font-bebas uppercase text-sm text-amber-600"><h2>Editar Promoção do Dia</h2><button onclick="fecharModalPromocao()">✕</button></div>
+            <div class="flex justify-between items-center font-bebas uppercase text-sm text-orange-600"><h2>Editar Promoção do Dia</h2><button onclick="fecharModalPromocao()">✕</button></div>
             <input id="promocao-titulo" type="text" placeholder="Título da Promoção" class="w-full p-3 border rounded-xl text-sm font-bold">
             <input id="promocao-descricao" type="text" placeholder="Descrição" class="w-full p-3 border rounded-xl text-sm">
             <div class="flex gap-2">
@@ -255,80 +320,73 @@
                 <input id="promocao-preco-original" type="number" step="0.01" placeholder="Preço original" class="flex-1 p-3 border rounded-xl text-sm font-black">
             </div>
             <input id="promocao-imagem" type="text" placeholder="URL da Imagem" class="w-full p-3 border rounded-xl text-sm">
-            <div class="flex justify-between items-center p-3 bg-amber-50 rounded-xl border text-[10px] font-black uppercase">
+            <div class="flex justify-between items-center p-3 bg-orange-50 rounded-xl border text-[10px] font-black uppercase">
                 <span>Promoção Ativa?</span>
                 <label class="switch"><input type="checkbox" id="promocao-ativa"><span class="slider"></span></label>
             </div>
-            <button onclick="salvarPromocao()" class="w-full bg-amber-600 text-white p-4 rounded-2xl font-black uppercase text-xs shadow-lg hover:bg-amber-700 transition">Salvar Promoção</button>
+            <button onclick="salvarPromocao()" class="w-full bg-orange-600 text-white p-4 rounded-2xl font-black uppercase text-xs shadow-lg hover:bg-orange-700 transition">Salvar Promoção</button>
         </div>
     </div>
 
     <!-- [MODAL MONTADOR DE BURGER] -->
-    <div id="modal-montador" class="fixed inset-0 bg-black/80 z-50 hidden flex items-end justify-center text-black">
+    <div id="modal-montador-burger" class="fixed inset-0 bg-black/80 z-50 hidden flex items-end justify-center text-black">
         <div class="bg-white w-full max-w-md rounded-t-[40px] p-6 space-y-4 max-h-[90vh] overflow-y-auto shadow-2xl">
-            <div class="flex justify-between items-center font-bebas uppercase tracking-tighter text-amber-600"><h2 class="text-xl">MONTAR SEU BURGER</h2><button onclick="fecharMontador()" class="text-2xl">✕</button></div>
+            <div class="flex justify-between items-center font-bebas uppercase tracking-tighter text-orange-600"><h2 class="text-xl">MONTAR SEU HAMBURGER</h2><button onclick="fecharMontadorBurger()" class="text-2xl">✕</button></div>
             
-            <!-- Etapas do Montador -->
-            <div class="space-y-4">
-                <!-- Etapa 1: Tipo de Pão -->
-                <div id="etapa-pao" class="etapa-montador">
-                    <h3 class="font-black text-sm uppercase text-gray-800 mb-2">1. Escolha o Pão</h3>
-                    <div id="lista-paes" class="space-y-2"></div>
-                </div>
-                
-                <!-- Etapa 2: Tipo de Carne -->
-                <div id="etapa-carne" class="etapa-montador hidden">
-                    <h3 class="font-black text-sm uppercase text-gray-800 mb-2">2. Escolha a Carne</h3>
-                    <div id="lista-carnes" class="space-y-2"></div>
-                </div>
-                
-                <!-- Etapa 3: Queijos -->
-                <div id="etapa-queijo" class="etapa-montador hidden">
-                    <h3 class="font-black text-sm uppercase text-gray-800 mb-2">3. Queijos (opcional)</h3>
-                    <div id="lista-queijos" class="space-y-2"></div>
-                </div>
-                
-                <!-- Etapa 4: Adicionais -->
-                <div id="etapa-adicionais" class="etapa-montador hidden">
-                    <h3 class="font-black text-sm uppercase text-gray-800 mb-2">4. Adicionais (opcional)</h3>
-                    <div id="lista-adicionais" class="space-y-2"></div>
-                </div>
-                
-                <!-- Etapa 5: Molhos -->
-                <div id="etapa-molhos" class="etapa-montador hidden">
-                    <h3 class="font-black text-sm uppercase text-gray-800 mb-2">5. Molhos (opcional)</h3>
-                    <div id="lista-molhos" class="space-y-2"></div>
+            <!-- Tamanhos - AGORA DINÂMICO -->
+            <div class="mb-6">
+                <h3 class="font-black text-sm uppercase text-gray-800 mb-3">1. Escolha o Tamanho</h3>
+                <div id="lista-tamanhos-burger" class="grid grid-cols-4 gap-2">
+                    <!-- Tamanhos serão carregados dinamicamente aqui -->
                 </div>
             </div>
             
-            <!-- Resumo e Preço -->
-            <div class="bg-amber-50 p-4 rounded-2xl border border-amber-100 mt-4">
+            <!-- Carnes -->
+            <div class="mb-6">
+                <h3 class="font-black text-sm uppercase text-gray-800 mb-3">2. Escolha a Carne</h3>
+                <div id="lista-carnes" class="space-y-2">
+                    <!-- Carnes serão carregadas aqui -->
+                </div>
+            </div>
+            
+            <!-- Pão -->
+            <div class="mb-6">
+                <h3 class="font-black text-sm uppercase text-gray-800 mb-3">3. Tipo de Pão</h3>
+                <div id="lista-paes" class="space-y-2">
+                    <!-- Pães serão carregados aqui -->
+                </div>
+            </div>
+            
+            <!-- Adicionais -->
+            <div class="mb-6">
+                <h3 class="font-black text-sm uppercase text-gray-800 mb-3">4. Adicionais (opcional)</h3>
+                <div id="lista-adicionais-burger" class="space-y-2">
+                    <!-- Adicionais serão carregados aqui -->
+                </div>
+            </div>
+            
+            <!-- Resumo -->
+            <div class="bg-orange-50 p-4 rounded-2xl border borda-burger mt-4">
                 <div class="flex justify-between font-bold text-sm">
                     <span>Seu Burger:</span>
-                    <span id="preco-montador">R$ 0,00</span>
+                    <span id="preco-montador-burger">R$ 0,00</span>
                 </div>
-                <div id="resumo-montador" class="text-[10px] text-gray-600 mt-1">
-                    <div id="resumo-pao">Pão: --</div>
+                <div id="resumo-montador-burger" class="text-[10px] text-gray-600 mt-1">
+                    <div id="resumo-tamanho">Tamanho: --</div>
                     <div id="resumo-carne">Carne: --</div>
-                    <div id="resumo-queijo">Queijo: --</div>
-                    <div id="resumo-adicionais">Adicionais: --</div>
-                    <div id="resumo-molhos">Molhos: --</div>
+                    <div id="resumo-pao">Pão: --</div>
+                    <div id="resumo-adicionais-burger">Adicionais: --</div>
                 </div>
             </div>
             
-            <!-- Controles de Navegação -->
-            <div class="flex gap-2 mt-4">
-                <button onclick="voltarEtapa()" id="btn-voltar" class="flex-1 bg-gray-200 text-gray-800 py-3 rounded-xl font-bold text-xs uppercase hidden">← Voltar</button>
-                <button onclick="avancarEtapa()" id="btn-avancar" class="flex-1 bg-amber-600 text-white py-3 rounded-xl font-bold text-xs uppercase">Avançar →</button>
-                <button onclick="finalizarMontador()" id="btn-finalizar-montador" class="flex-1 bg-green-600 text-white py-3 rounded-xl font-bold text-xs uppercase hidden">✓ Finalizar</button>
-            </div>
+            <button onclick="finalizarBurgerMontado()" class="w-full bg-green-600 text-white py-4 rounded-[25px] font-black uppercase text-sm mt-4 hover:bg-green-700 transition">✓ Adicionar Burger ao Carrinho</button>
         </div>
     </div>
 
     <!-- [MODAL GERENCIAR CARRINHO] -->
     <div id="modal-carrinho" class="fixed inset-0 bg-black/80 z-50 hidden flex items-end justify-center">
         <div class="bg-white w-full max-w-md rounded-t-[45px] p-7 space-y-4 max-h-[94vh] overflow-y-auto shadow-2xl text-black">
-            <div class="flex justify-between items-center font-bebas uppercase text-xl text-amber-600">
+            <div class="flex justify-between items-center font-bebas uppercase text-xl text-orange-600">
                 <h2>Meu Carrinho</h2>
                 <button onclick="fecharCarrinho()" class="text-2xl text-gray-300">✕</button>
             </div>
@@ -344,7 +402,7 @@
             </div>
             
             <div class="bg-gray-900 text-white p-6 rounded-[35px] shadow-xl font-black italic uppercase">
-                <div class="flex justify-between text-2xl text-amber-400 tracking-tighter">
+                <div class="flex justify-between text-2xl text-orange-400 tracking-tighter">
                     <span>Total:</span>
                     <span id="carrinho-total">R$ 0,00</span>
                 </div>
@@ -354,6 +412,25 @@
                 <button onclick="fecharCarrinho()" class="flex-1 bg-gray-200 text-gray-800 py-4 rounded-[25px] font-bold uppercase text-sm">Continuar Comprando</button>
                 <button onclick="abrirCheckout()" class="flex-1 bg-green-600 text-white py-4 rounded-[25px] font-bold uppercase text-sm hover:bg-green-700 transition">Finalizar Pedido</button>
             </div>
+        </div>
+    </div>
+
+    <!-- [MODAL EDIÇÃO TAMANHO] -->
+    <div id="modal-editar-tamanho" class="fixed inset-0 bg-black/80 z-[110] hidden flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-md p-6 rounded-[40px] shadow-2xl space-y-4 text-black">
+            <div class="flex justify-between items-center font-bebas uppercase text-sm text-orange-600"><h2>Editar Tamanho</h2><button onclick="fecharModalEditarTamanho()">✕</button></div>
+            <input id="edit-tamanho-nome" type="text" placeholder="Nome (ex: P, M, G, GG)" class="w-full p-3 border rounded-xl text-sm font-bold uppercase">
+            <input id="edit-tamanho-descricao" type="text" placeholder="Descrição (ex: 150g)" class="w-full p-3 border rounded-xl text-sm">
+            <div class="flex gap-2">
+                <input id="edit-tamanho-preco" type="number" step="0.01" placeholder="Preço base" class="flex-1 p-3 border rounded-xl text-sm font-black">
+                <input id="edit-tamanho-ordem" type="number" placeholder="Ordem (1,2,3...)" class="flex-1 p-3 border rounded-xl text-sm font-black">
+            </div>
+            <div class="flex justify-between items-center p-3 bg-orange-50 rounded-xl border text-[10px] font-black uppercase">
+                <span>Disponível?</span>
+                <label class="switch"><input type="checkbox" id="edit-tamanho-disponivel"><span class="slider"></span></label>
+            </div>
+            <input id="edit-tamanho-id-hidden" type="hidden">
+            <button onclick="salvarEdicaoTamanho()" class="w-full bg-orange-600 text-white p-4 rounded-2xl font-black uppercase text-xs shadow-lg hover:bg-orange-700 transition">Confirmar</button>
         </div>
     </div>
 
@@ -389,20 +466,19 @@
 
         // Variáveis globais
         let app, db;
-        let PRODS = [], CATS = [], CARRINHO = [], CONFIG = {}, CUPONS = [], PROMOCAO = {};
+        let PRODS = [], CATS = [], CARRINHO = [], CONFIG = {}, CUPONS = [], PROMOCAO = {}, TAMANHOS = [];
         let curCat = 'todos';
         let dKM = 0, tFRETE = 0, latCli = 0, lngCli = 0, gpsOk = false, modoConsumo = 'delivery', vCUPOM = 0;
         let isAdmin = false;
         let pedidosListenerUnsubscribe = null;
         
         // Variáveis para o montador de burger
-        let etapaAtual = 1;
         let burgerMontado = {
-            pao: null,
+            tamanho: null,
+            precoTamanho: 0,
             carne: null,
-            queijos: [],
+            pao: null,
             adicionais: [],
-            molhos: [],
             precoTotal: 0
         };
 
@@ -428,9 +504,9 @@
                     document.getElementById('initial-loading').innerHTML = `
                         <div class="text-center">
                             <div class="text-4xl mb-4">❌</div>
-                            <h2 class="text-xl font-bebas text-red-600 mb-2">Erro de Conexão</h2>
+                            <h2 class="text-xl font-bebas text-orange-600 mb-2">Erro de Conexão</h2>
                             <div class="text-gray-600 mb-4">Não foi possível conectar ao banco de dados.</div>
-                            <button onclick="location.reload()" class="bg-amber-600 text-white px-4 py-2 rounded-lg">Tentar Novamente</button>
+                            <button onclick="location.reload()" class="bg-orange-600 text-white px-4 py-2 rounded-lg">Tentar Novamente</button>
                         </div>`;
                     return;
                 }
@@ -466,9 +542,9 @@
                 document.getElementById('initial-loading').innerHTML = `
                     <div class="text-center">
                         <div class="text-4xl mb-4">⚠️</div>
-                        <h2 class="text-xl font-bebas text-red-600 mb-2">Erro ao Carregar</h2>
+                        <h2 class="text-xl font-bebas text-orange-600 mb-2">Erro ao Carregar</h2>
                         <div class="text-gray-600 mb-4">${error.message}</div>
-                        <button onclick="location.reload()" class="bg-amber-600 text-white px-4 py-2 rounded-lg">Recarregar Página</button>
+                        <button onclick="location.reload()" class="bg-orange-600 text-white px-4 py-2 rounded-lg">Recarregar Página</button>
                     </div>`;
             }
         }
@@ -479,7 +555,7 @@
                 const snap = await getDoc(docRef);
                 if(snap.exists()) {
                     CONFIG = snap.data();
-                    document.getElementById('cli-nome').innerText = CONFIG.nome_pizzaria || "MASTER BURGER";
+                    document.getElementById('cli-nome').innerText = CONFIG.nome_hamburgueria || "HAMBURGUERIA";
                     if(CONFIG.logo_url) {
                         document.getElementById('cli-logo').src = CONFIG.logo_url;
                     }
@@ -487,12 +563,12 @@
                 } else {
                     // Configuração padrão para hamburgueria
                     CONFIG = {
-                        nome_pizzaria: "MASTER BURGER",
+                        nome_hamburgueria: "HAMBURGUERIA",
                         loja_aberta: true,
-                        taxa_base: 5,
-                        preco_km: 2,
+                        taxa_base: 6,
+                        preco_km: 2.5,
                         whatsapp: "5599999999999",
-                        pedido_minimo: 25
+                        pedido_minimo: 35
                     };
                     // Criar configuração padrão se não existir
                     await setDoc(doc(db, "configuracoes", "loja"), CONFIG);
@@ -511,11 +587,11 @@
                 } else {
                     // Promoção padrão
                     PROMOCAO = {
-                        titulo: "COMBO FAMÍLIA 4X",
-                        descricao: "4 Burgers + 4 Batatas + 4 Refris",
-                        preco: 89.90,
-                        preco_original: 119.90,
-                        imagem_url: "https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=800&auto=format&fit=crop&q=80",
+                        titulo: "COMBO DUPLO",
+                        descricao: "2 Hamburgers + 2 Refris 600ml",
+                        preco: 49.90,
+                        preco_original: 69.90,
+                        imagem_url: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&auto=format&fit=crop&q=80",
                         ativa: true,
                         produto_id: null
                     };
@@ -534,16 +610,16 @@
             
             if (PROMOCAO.ativa !== false) {
                 container.innerHTML = `
-                    <div onclick="adicionarPromocaoAoCarrinho()" class="bg-gradient-to-r from-amber-500 to-amber-700 text-white p-4 rounded-2xl shadow-lg clickable active:scale-95 transition">
+                    <div onclick="adicionarPromocaoAoCarrinho()" class="bg-gradient-to-r from-orange-500 to-orange-700 text-white p-4 rounded-2xl shadow-lg clickable active:scale-95 transition">
                         <div class="flex items-center justify-between">
                             <div>
                                 <div class="text-[10px] font-black uppercase tracking-widest">🔥 PROMOÇÃO DO DIA</div>
-                                <div class="font-bebas text-lg">${PROMOCAO.titulo || "COMBO FAMÍLIA 4X"}</div>
-                                <div class="text-xs opacity-90">${PROMOCAO.descricao || "4 Burgers + 4 Batatas + 4 Refris"}</div>
+                                <div class="font-bebas text-lg">${PROMOCAO.titulo || "COMBO DUPLO"}</div>
+                                <div class="text-xs opacity-90">${PROMOCAO.descricao || "2 Hamburgers + 2 Refris 600ml"}</div>
                             </div>
                             <div class="text-right">
-                                <div class="text-2xl font-black">R$ ${Number(PROMOCAO.preco || 89.90).toFixed(2)}</div>
-                                <div class="text-[10px] line-through opacity-70">R$ ${Number(PROMOCAO.preco_original || 119.90).toFixed(2)}</div>
+                                <div class="text-2xl font-black">R$ ${Number(PROMOCAO.preco || 49.90).toFixed(2)}</div>
+                                <div class="text-[10px] line-through opacity-70">R$ ${Number(PROMOCAO.preco_original || 69.90).toFixed(2)}</div>
                             </div>
                         </div>
                     </div>`;
@@ -553,7 +629,7 @@
         }
 
         async function adicionarPromocaoAoCarrinho() {
-            if(!CONFIG.loja_aberta) {
+            if(CONFIG.loja_aberta === false) {
                 alert("A hamburgueria está fechada no momento. Volte mais tarde!");
                 return;
             }
@@ -569,7 +645,7 @@
                 id: `promocao-dia-${Date.now()}`,
                 nome: `🔥 ${PROMOCAO.titulo || "PROMOÇÃO DO DIA"}`,
                 descricao: PROMOCAO.descricao || "",
-                preco: PROMOCAO.preco || 89.90,
+                preco: PROMOCAO.preco || 49.90,
                 tipo: 'promocao',
                 imagem_url: PROMOCAO.imagem_url || ""
             });
@@ -579,16 +655,16 @@
             // Feedback visual
             const promocaoDiv = document.querySelector('#promocao-container div');
             if (promocaoDiv) {
-                promocaoDiv.classList.remove('from-amber-500', 'to-amber-700');
+                promocaoDiv.classList.remove('from-orange-500', 'to-orange-700');
                 promocaoDiv.classList.add('from-green-500', 'to-green-700');
                 
                 setTimeout(() => {
                     promocaoDiv.classList.remove('from-green-500', 'to-green-700');
-                    promocaoDiv.classList.add('from-amber-500', 'to-amber-700');
+                    promocaoDiv.classList.add('from-orange-500', 'to-orange-700');
                 }, 1000);
             }
             
-            alert(`Promoção adicionada ao carrinho! R$ ${Number(PROMOCAO.preco || 89.90).toFixed(2)}`);
+            alert(`Promoção adicionada ao carrinho! R$ ${Number(PROMOCAO.preco || 49.90).toFixed(2)}`);
         }
 
         async function loadData() {
@@ -597,79 +673,33 @@
                 const catsSnap = await getDocs(collection(db, "categorias"));
                 CATS = catsSnap.docs.map(d => ({id: d.id, ...d.data()}));
                 
-                // Se não houver categorias, criar padrão para hamburgueria
-                if (CATS.length === 0) {
-                    const categoriasPadrao = [
-                        { nome: "Combos", ordem: 1, tipo: "categoria" },
-                        { nome: "Burgers", ordem: 2, tipo: "categoria" },
-                        { nome: "Acompanhamentos", ordem: 3, tipo: "categoria" },
-                        { nome: "Bebidas", ordem: 4, tipo: "categoria" },
-                        { nome: "Sobremesas", ordem: 5, tipo: "categoria" },
-                        // Categorias para o montador
-                        { nome: "Pães", ordem: 6, tipo: "montador", subtipo: "pao" },
-                        { nome: "Carnes", ordem: 7, tipo: "montador", subtipo: "carne" },
-                        { nome: "Queijos", ordem: 8, tipo: "montador", subtipo: "queijo" },
-                        { nome: "Adicionais", ordem: 9, tipo: "montador", subtipo: "adicional" },
-                        { nome: "Molhos", ordem: 10, tipo: "montador", subtipo: "molho" }
-                    ];
-                    
-                    for (const cat of categoriasPadrao) {
-                        await addDoc(collection(db, "categorias"), cat);
-                    }
-                    
-                    // Recarregar categorias
-                    const catsSnap2 = await getDocs(collection(db, "categorias"));
-                    CATS = catsSnap2.docs.map(d => ({id: d.id, ...d.data()}));
-                }
-                
                 // Carregar produtos
                 const prodsSnap = await getDocs(collection(db, "produtos"));
                 PRODS = prodsSnap.docs.map(d => ({id: d.id, ...d.data()}));
                 
                 // Se não houver produtos, criar alguns padrão
                 if (PRODS.length === 0) {
+                    const categoriaBurgers = CATS.find(c => c.nome === "Hamburgers");
+                    const bebidasCat = CATS.find(c => c.nome === "Bebidas");
+                    const acompanhamentosCat = CATS.find(c => c.nome === "Acompanhamentos");
+                    const sobremesasCat = CATS.find(c => c.nome === "Sobremesas");
+                    const combosCat = CATS.find(c => c.nome === "Combos");
+                    
                     const produtosPadrao = [
-                        // Combos
-                        { nome: "Combo Família 4x", descricao: "4 Burgers + 4 Batatas + 4 Refris", preco: 89.90, categoria_id: CATS.find(c => c.nome === "Combos")?.id, imagem_url: "https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=400&auto=format&fit=crop", disponivel: true },
-                        { nome: "Combo Duplo", descricao: "2 Burgers + 2 Batatas + 2 Refris", preco: 49.90, categoria_id: CATS.find(c => c.nome === "Combos")?.id, imagem_url: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?w-400", disponivel: true },
-                        
-                        // Burgers
-                        { nome: "Burger Clássico", descricao: "Pão brioche, carne 180g, queijo, alface, tomate", preco: 24.90, categoria_id: CATS.find(c => c.nome === "Burgers")?.id, imagem_url: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400", disponivel: true },
-                        { nome: "Burger Bacon", descricao: "Pão australiano, 2 carnes, bacon, cheddar", preco: 29.90, categoria_id: CATS.find(c => c.nome === "Burgers")?.id, imagem_url: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=400", disponivel: true },
-                        
-                        // Acompanhamentos
-                        { nome: "Batata Frita", descricao: "Porção média 300g", preco: 12.90, categoria_id: CATS.find(c => c.nome === "Acompanhamentos")?.id, imagem_url: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400", disponivel: true },
-                        { nome: "Onion Rings", descricao: "Porção 15 unidades", preco: 14.90, categoria_id: CATS.find(c => c.nome === "Acompanhamentos")?.id, imagem_url: "https://images.unsplash.com/photo-1639024471283-03518883512d?w=400", disponivel: true },
+                        // Hamburgers prontos
+                        { nome: "Classic Burger", descricao: "Pão, carne 150g, queijo, alface, tomate", preco: 24.90, categoria_id: categoriaBurgers?.id, imagem_url: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400", disponivel: true },
+                        { nome: "Cheese Bacon", descricao: "Pão, carne 150g, queijo, bacon, molho especial", preco: 29.90, categoria_id: categoriaBurgers?.id, imagem_url: "https://images.unsplash.com/photo-1553979459-d2229ba7433c?w=400", disponivel: true },
+                        { nome: "Double Burger", descricao: "2 carnes 150g, queijo, alface, tomate, cebola", preco: 34.90, categoria_id: categoriaBurgers?.id, imagem_url: "", disponivel: true },
                         
                         // Bebidas
-                        { nome: "Coca-Cola 350ml", descricao: "Lata", preco: 6.90, categoria_id: CATS.find(c => c.nome === "Bebidas")?.id, imagem_url: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400", disponivel: true },
-                        { nome: "Suco Natural 500ml", descricao: "Laranja ou Limão", preco: 8.90, categoria_id: CATS.find(c => c.nome === "Bebidas")?.id, imagem_url: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=400", disponivel: true },
+                        { nome: "Coca-Cola 600ml", descricao: "", preco: 8.90, categoria_id: bebidasCat?.id, imagem_url: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400", disponivel: true },
+                        { nome: "Guaraná Antarctica 600ml", descricao: "", preco: 7.90, categoria_id: bebidasCat?.id, imagem_url: "https://images.unsplash.com/photo-1603561596112-1d5b2c7b2a5d?w=400", disponivel: true },
                         
-                        // Produtos para montador
-                        // Pães
-                        { nome: "Pão Brioche", descricao: "Macio e levemente adocicado", preco: 2.00, categoria_id: CATS.find(c => c.nome === "Pães")?.id, imagem_url: "", disponivel: true },
-                        { nome: "Pão Australiano", descricao: "Com gergelim", preco: 2.50, categoria_id: CATS.find(c => c.nome === "Pães")?.id, imagem_url: "", disponivel: true },
-                        { nome: "Pão Integral", descricao: "Opção mais saudável", preco: 3.00, categoria_id: CATS.find(c => c.nome === "Pães")?.id, imagem_url: "", disponivel: true },
+                        // Acompanhamentos
+                        { nome: "Batata Frita", descricao: "Porção média 200g", preco: 12.90, categoria_id: acompanhamentosCat?.id, imagem_url: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400", disponivel: true },
                         
-                        // Carnes
-                        { nome: "Carne Angus 180g", descricao: "Premium", preco: 12.00, categoria_id: CATS.find(c => c.nome === "Carnes")?.id, imagem_url: "", disponivel: true },
-                        { nome: "Carne de Frango", descricao: "Grelhado", preco: 10.00, categoria_id: CATS.find(c => c.nome === "Carnes")?.id, imagem_url: "", disponivel: true },
-                        { nome: "Vegetariano", descricao: "Hambúrguer de grão de bico", preco: 11.00, categoria_id: CATS.find(c => c.nome === "Carnes")?.id, imagem_url: "", disponivel: true },
-                        
-                        // Queijos
-                        { nome: "Cheddar", descricao: "", preco: 3.00, categoria_id: CATS.find(c => c.nome === "Queijos")?.id, imagem_url: "", disponivel: true },
-                        { nome: "Mussarela", descricao: "", preco: 2.50, categoria_id: CATS.find(c => c.nome === "Queijos")?.id, imagem_url: "", disponivel: true },
-                        { nome: "Prato", descricao: "", preco: 2.50, categoria_id: CATS.find(c => c.nome === "Queijos")?.id, imagem_url: "", disponivel: true },
-                        
-                        // Adicionais
-                        { nome: "Bacon", descricao: "Fatias crocantes", preco: 4.00, categoria_id: CATS.find(c => c.nome === "Adicionais")?.id, imagem_url: "", disponivel: true },
-                        { nome: "Ovo", descricao: "Frito", preco: 2.00, categoria_id: CATS.find(c => c.nome === "Adicionais")?.id, imagem_url: "", disponivel: true },
-                        { nome: "Cebola Caramelizada", descricao: "", preco: 2.50, categoria_id: CATS.find(c => c.nome === "Adicionais")?.id, imagem_url: "", disponivel: true },
-                        
-                        // Molhos
-                        { nome: "Barbecue", descricao: "", preco: 1.50, categoria_id: CATS.find(c => c.nome === "Molhos")?.id, imagem_url: "", disponivel: true },
-                        { nome: "Maionese Temperada", descricao: "", preco: 1.00, categoria_id: CATS.find(c => c.nome === "Molhos")?.id, imagem_url: "", disponivel: true },
-                        { nome: "Mostarda e Mel", descricao: "", preco: 1.50, categoria_id: CATS.find(c => c.nome === "Molhos")?.id, imagem_url: "", disponivel: true }
+                        // Combos
+                        { nome: "Combo Família", descricao: "4 Hamburgers + 2 Refris 2L + Batata", preco: 89.90, categoria_id: combosCat?.id, imagem_url: "", disponivel: true },
                     ];
                     
                     for (const prod of produtosPadrao) {
@@ -685,6 +715,9 @@
                 const cuponsSnap = await getDocs(collection(db, "cupons"));
                 CUPONS = cuponsSnap.docs.map(d => ({id: d.id, ...d.data()}));
                 
+                // Carregar tamanhos
+                await carregarTamanhos();
+                
                 // Ordenar categorias
                 CATS.sort((a, b) => (a.ordem || 999) - (b.ordem || 999));
                 
@@ -694,6 +727,37 @@
                 
             } catch (error) {
                 console.error("Erro ao carregar dados:", error);
+            }
+        }
+
+        async function carregarTamanhos() {
+            try {
+                const tamanhosSnap = await getDocs(collection(db, "tamanhos_burger"));
+                TAMANHOS = tamanhosSnap.docs.map(d => ({id: d.id, ...d.data()}));
+                
+                // Se não houver tamanhos, criar padrão
+                if (TAMANHOS.length === 0) {
+                    const tamanhosPadrao = [
+                        { nome: "P", descricao: "150g", preco: 24.90, ordem: 1, disponivel: true },
+                        { nome: "M", descricao: "200g", preco: 29.90, ordem: 2, disponivel: true },
+                        { nome: "G", descricao: "250g", preco: 34.90, ordem: 3, disponivel: true },
+                        { nome: "GG", descricao: "300g", preco: 39.90, ordem: 4, disponivel: true }
+                    ];
+                    
+                    for (const tamanho of tamanhosPadrao) {
+                        await addDoc(collection(db, "tamanhos_burger"), tamanho);
+                    }
+                    
+                    // Recarregar tamanhos
+                    const tamanhosSnap2 = await getDocs(collection(db, "tamanhos_burger"));
+                    TAMANHOS = tamanhosSnap2.docs.map(d => ({id: d.id, ...d.data()}));
+                }
+                
+                // Ordenar tamanhos
+                TAMANHOS.sort((a, b) => (a.ordem || 999) - (b.ordem || 999));
+                
+            } catch (error) {
+                console.error("Erro ao carregar tamanhos:", error);
             }
         }
 
@@ -734,13 +798,22 @@
             const div = document.getElementById('filtros');
             if (!div) return;
             
-            // Filtrar apenas categorias principais (não do montador)
+            // Filtrar apenas categorias principais
             const catsPrincipais = CATS.filter(c => !c.tipo || c.tipo === 'categoria');
             
-            let html = `<button onclick="renderCardapio('todos')" class="whitespace-nowrap px-4 py-2 text-[10px] font-black uppercase border rounded-full ${curCat === 'todos' ? 'cat-active' : 'border-amber-200 text-gray-400'}">Todos</button>`;
+            let html = `<button onclick="renderCardapio('todos')" class="whitespace-nowrap px-4 py-2 text-[10px] font-black uppercase border rounded-full ${curCat === 'todos' ? 'cat-active' : 'border-orange-200 text-gray-400'}">Todos</button>`;
             
             catsPrincipais.forEach(c => {
-                html += `<button onclick="renderCardapio('${c.id}')" class="whitespace-nowrap px-4 py-2 text-[10px] font-black uppercase border rounded-full ${curCat === c.id ? 'cat-active' : 'border-amber-200 text-gray-400'}">${c.nome}</button>`;
+                // Verificar se há produtos nesta categoria
+                const produtosNaCategoria = PRODS.filter(p => 
+                    p.categoria_id === c.id && 
+                    p.disponivel !== false && 
+                    p.preco > 0
+                ).length;
+                
+                if (produtosNaCategoria > 0) {
+                    html += `<button onclick="renderCardapio('${c.id}')" class="whitespace-nowrap px-4 py-2 text-[10px] font-black uppercase border rounded-full ${curCat === c.id ? 'cat-active' : 'border-orange-200 text-gray-400'}">${c.nome}</button>`;
+                }
             });
             
             div.innerHTML = html;
@@ -753,11 +826,11 @@
             const div = document.getElementById('cardapio');
             if (!div) return;
             
-            // Filtrar produtos (apenas categorias principais)
-            const catsPrincipaisIds = CATS.filter(c => !c.tipo || c.tipo === 'categoria').map(c => c.id);
+            // FILTRO CORRIGIDO: Incluir produtos de qualquer categoria (exceto categorias do montador)
+            const categoriasMontadorIds = CATS.filter(c => c.tipo === 'montador').map(c => c.id);
             const filtrados = cid === 'todos' 
-                ? PRODS.filter(p => catsPrincipaisIds.includes(p.categoria_id) && p.disponivel !== false)
-                : PRODS.filter(p => p.categoria_id === cid && p.disponivel !== false);
+                ? PRODS.filter(p => !categoriasMontadorIds.includes(p.categoria_id) && p.disponivel !== false && p.preco > 0)
+                : PRODS.filter(p => p.categoria_id === cid && p.disponivel !== false && p.preco > 0);
             
             if (filtrados.length === 0) {
                 div.innerHTML = `<div class="text-center py-10 text-gray-400 text-sm">Nenhum produto disponível nesta categoria.</div>`;
@@ -767,12 +840,15 @@
             let html = '';
             filtrados.forEach(p => {
                 const categoria = CATS.find(c => c.id === p.categoria_id);
-                const corCategoria = categoria?.nome === "Combos" ? "bg-red-100 text-red-700" : 
-                                   categoria?.nome === "Burgers" ? "bg-amber-100 text-amber-700" : 
+                const corCategoria = categoria?.nome === "Hamburgers" ? "bg-orange-100 text-orange-700" : 
+                                   categoria?.nome === "Combos" ? "bg-green-100 text-green-700" : 
+                                   categoria?.nome === "Bebidas" ? "bg-blue-100 text-blue-700" :
+                                   categoria?.nome === "Acompanhamentos" ? "bg-yellow-100 text-yellow-700" :
+                                   categoria?.nome === "Sobremesas" ? "bg-purple-100 text-purple-700" :
                                    "bg-gray-100 text-gray-700";
                 
                 html += `
-                <div class="bg-white rounded-[20px] burger-shadow p-4 flex gap-4 border border-amber-100 items-center clickable" onclick="abrirDetalhesProduto('${p.id}')">
+                <div class="bg-white rounded-[20px] burger-shadow p-4 flex gap-4 border border-orange-100 items-center clickable" onclick="abrirDetalhesProduto('${p.id}')">
                     <div class="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0">
                         <img src="${p.imagem_url || 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&auto=format&fit=crop'}" class="w-full h-full object-cover" 
                              onerror="this.src='https://cdn-icons-png.flaticon.com/512/3075/3075977.png'">
@@ -784,8 +860,8 @@
                         </div>
                         <p class="text-[9px] text-gray-400 line-clamp-1 mb-1">${p.descricao || ''}</p>
                         <div class="flex justify-between items-center mt-2">
-                            <span class="text-amber-600 font-black text-md">R$ ${Number(p.preco || 0).toFixed(2).replace('.',',')}</span>
-                            <button onclick="event.stopPropagation(); addCart('${p.id}')" class="bg-amber-500 text-white w-8 h-8 rounded-xl font-black text-xl shadow active:scale-95 transition hover:bg-amber-600">+</button>
+                            <span class="text-orange-600 font-black text-md">R$ ${Number(p.preco || 0).toFixed(2).replace('.',',')}</span>
+                            <button onclick="event.stopPropagation(); addCart('${p.id}')" class="bg-orange-500 text-white w-8 h-8 rounded-xl font-black text-xl shadow active:scale-95 transition hover:bg-orange-600">+</button>
                         </div>
                     </div>
                 </div>`;
@@ -813,15 +889,15 @@
                         <div class="p-6">
                             <div class="flex justify-between items-start mb-2">
                                 <h3 class="font-bebas text-2xl text-gray-800">${produto.nome}</h3>
-                                <span class="text-amber-600 font-black text-xl">R$ ${Number(produto.preco || 0).toFixed(2)}</span>
+                                <span class="text-orange-600 font-black text-xl">R$ ${Number(produto.preco || 0).toFixed(2)}</span>
                             </div>
                             <div class="text-[10px] text-gray-500 mb-4">
-                                <span class="bg-amber-100 text-amber-800 px-2 py-1 rounded-full">${categoria?.nome || 'Geral'}</span>
+                                <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded-full">${categoria?.nome || 'Geral'}</span>
                                 ${produto.disponivel !== false ? '<span class="bg-green-100 text-green-800 px-2 py-1 rounded-full ml-1">Disponível</span>' : '<span class="bg-red-100 text-red-800 px-2 py-1 rounded-full ml-1">Indisponível</span>'}
                             </div>
                             <p class="text-sm text-gray-600 mb-6">${produto.descricao || 'Sem descrição'}</p>
                             <button onclick="addCart('${produto.id}'); fecharDetalhesProduto()" 
-                                    class="w-full bg-amber-600 text-white py-4 rounded-[25px] font-black uppercase text-sm hover:bg-amber-700 transition ${produto.disponivel === false ? 'opacity-50 cursor-not-allowed' : ''}"
+                                    class="w-full bg-orange-600 text-white py-4 rounded-[25px] font-black uppercase text-sm hover:bg-orange-700 transition ${produto.disponivel === false ? 'opacity-50 cursor-not-allowed' : ''}"
                                     ${produto.disponivel === false ? 'disabled' : ''}>
                                 ${produto.disponivel !== false ? 'Adicionar ao Carrinho' : 'Indisponível'}
                             </button>
@@ -844,7 +920,7 @@
         }
 
         function addCart(id) {
-            if(!CONFIG.loja_aberta) {
+            if(CONFIG.loja_aberta === false) {
                 alert("A hamburgueria está fechada no momento. Volte mais tarde!");
                 return;
             }
@@ -860,7 +936,16 @@
                 return;
             }
             
-            CARRINHO.push(produto);
+            // Adicionar produto ao carrinho
+            const produtoCarrinho = {
+                id: produto.id,
+                nome: produto.nome,
+                descricao: produto.descricao || '',
+                preco: produto.preco,
+                tipo: 'produto'
+            };
+            
+            CARRINHO.push(produtoCarrinho);
             updateCartFooter();
             
             // Feedback visual
@@ -868,12 +953,12 @@
             if (btn) {
                 const originalHTML = btn.innerHTML;
                 btn.innerHTML = "✓";
-                btn.classList.remove('bg-amber-500');
+                btn.classList.remove('bg-orange-500');
                 btn.classList.add('bg-green-500');
                 setTimeout(() => {
                     btn.innerHTML = originalHTML;
                     btn.classList.remove('bg-green-500');
-                    btn.classList.add('bg-amber-500');
+                    btn.classList.add('bg-orange-500');
                 }, 500);
             }
         }
@@ -919,14 +1004,14 @@
                 total += Number(item.preco || 0);
                 
                 html += `
-                <div class="bg-white p-4 rounded-[20px] border border-amber-100 flex justify-between items-center">
+                <div class="bg-white p-4 rounded-[20px] border border-orange-100 flex justify-between items-center">
                     <div class="flex-1">
                         <div class="font-black text-[11px] uppercase text-gray-800">${item.nome}</div>
                         <div class="text-[9px] text-gray-400">${item.descricao || ''}</div>
-                        <div class="text-amber-600 font-black text-sm mt-1">R$ ${Number(item.preco || 0).toFixed(2)}</div>
+                        <div class="text-orange-600 font-black text-sm mt-1">R$ ${Number(item.preco || 0).toFixed(2)}</div>
                     </div>
                     <div class="flex items-center gap-2">
-                        <button onclick="removeCart(${index})" class="bg-red-100 text-red-600 w-8 h-8 rounded-xl font-black text-lg shadow hover:bg-red-200 transition">
+                        <button onclick="removeCart(${index})" class="bg-orange-100 text-orange-600 w-8 h-8 rounded-xl font-black text-lg shadow hover:bg-orange-200 transition">
                             <i class="fas fa-trash"></i>
                         </button>
                     </div>
@@ -978,7 +1063,13 @@
                         data.itens.forEach(item => {
                             const produto = PRODS.find(p => p.id === item.id);
                             if (produto && produto.disponivel !== false) {
-                                CARRINHO.push(produto);
+                                CARRINHO.push({
+                                    id: produto.id,
+                                    nome: produto.nome,
+                                    descricao: produto.descricao || '',
+                                    preco: produto.preco,
+                                    tipo: 'produto'
+                                });
                             }
                         });
                         if (CARRINHO.length > 0) {
@@ -1005,85 +1096,101 @@
 
         // ==================== FUNÇÕES DO MONTADOR DE BURGER ====================
 
-        function abrirMontador() {
-            document.getElementById('modal-montador').classList.remove('hidden');
-            resetarMontador();
-            carregarEtapaPao();
+        function abrirMontadorBurger() {
+            console.log("Abrindo montador de burger...");
+            document.getElementById('modal-montador-burger').classList.remove('hidden');
+            resetarMontadorBurger();
+            carregarTamanhosBurger();
+            carregarCarnes();
+            carregarPaes();
+            carregarAdicionaisBurger();
         }
 
-        function resetarMontador() {
-            etapaAtual = 1;
+        function resetarMontadorBurger() {
             burgerMontado = {
-                pao: null,
+                tamanho: null,
+                precoTamanho: 0,
                 carne: null,
-                queijos: [],
+                pao: null,
                 adicionais: [],
-                molhos: [],
                 precoTotal: 0
             };
             
-            // Resetar UI
-            document.querySelectorAll('.etapa-montador').forEach(el => el.classList.add('hidden'));
-            document.getElementById('etapa-pao').classList.remove('hidden');
-            document.getElementById('btn-voltar').classList.add('hidden');
-            document.getElementById('btn-avancar').classList.remove('hidden');
-            document.getElementById('btn-finalizar-montador').classList.add('hidden');
+            // Resetar seleção de tamanhos
+            document.querySelectorAll('.tamanho-option').forEach(btn => {
+                btn.classList.remove('tamanho-selected');
+                btn.classList.add('bg-orange-50', 'border-orange-200');
+            });
             
-            atualizarResumoMontador();
+            atualizarResumoBurger();
         }
 
-        function carregarEtapaPao() {
-            const catPao = CATS.find(c => c.nome === "Pães");
-            const lista = document.getElementById('lista-paes');
-            if (!lista || !catPao) return;
-            
-            const paes = PRODS.filter(p => p.categoria_id === catPao.id && p.disponivel !== false);
+        function carregarTamanhosBurger() {
+            const lista = document.getElementById('lista-tamanhos-burger');
+            if (!lista) return;
             
             let html = '';
-            paes.forEach(p => {
+            TAMANHOS.filter(t => t.disponivel !== false).forEach(t => {
+                const jaSelecionado = burgerMontado.tamanho === t.id;
                 html += `
-                <div onclick="selecionarPao('${p.id}','${p.nome.replace(/'/g, "\\'")}',${p.preco || 0},this)" 
-                     class="bg-amber-50 p-3 rounded-xl border ${burgerMontado.pao?.id === p.id ? 'border-amber-500 bg-amber-100' : 'border-amber-200'} flex justify-between font-bold text-xs uppercase mb-1 shadow-sm hover:bg-amber-100 transition cursor-pointer">
-                    <span>${p.nome}</span>
-                    <span>+R$ ${Number(p.preco || 0).toFixed(2)}</span>
-                </div>`;
+                <button onclick="selecionarTamanho('${t.id}','${t.preco || 0}','${t.nome}',this)" 
+                        class="tamanho-option p-3 ${jaSelecionado ? 'tamanho-selected' : 'bg-orange-50 border-orange-200'} rounded-xl border text-center">
+                    <div class="text-[10px] font-black uppercase text-gray-500">${t.nome}</div>
+                    <div class="text-sm font-black ${jaSelecionado ? 'text-white' : 'text-orange-600'}">R$ ${Number(t.preco || 0).toFixed(2)}</div>
+                    <div class="text-[8px] ${jaSelecionado ? 'text-orange-200' : 'text-gray-400'}">${t.descricao || ''}</div>
+                </button>`;
             });
             
             lista.innerHTML = html;
         }
 
-        function selecionarPao(id, nome, preco, el) {
+        function selecionarTamanho(id, preco, nome, el) {
             // Remover seleção anterior
-            document.querySelectorAll('#lista-paes div').forEach(div => {
-                div.classList.remove('border-amber-500', 'bg-amber-100');
-                div.classList.add('border-amber-200');
+            document.querySelectorAll('.tamanho-option').forEach(btn => {
+                btn.classList.remove('tamanho-selected');
+                btn.classList.add('bg-orange-50', 'border-orange-200');
             });
             
-            // Selecionar novo
-            el.classList.add('border-amber-500', 'bg-amber-100');
-            el.classList.remove('border-amber-200');
+            // Selecionar novo tamanho
+            el.classList.add('tamanho-selected');
+            el.classList.remove('bg-orange-50', 'border-orange-200');
             
-            burgerMontado.pao = { id, nome, preco };
-            atualizarResumoMontador();
-            
-            // Ativar botão avançar
-            document.getElementById('btn-avancar').disabled = false;
+            burgerMontado.tamanho = { id, nome, preco: parseFloat(preco) };
+            burgerMontado.precoTamanho = parseFloat(preco);
+            atualizarResumoBurger();
         }
 
-        function carregarEtapaCarne() {
-            const catCarne = CATS.find(c => c.nome === "Carnes");
-            const lista = document.getElementById('lista-carnes');
-            if (!lista || !catCarne) return;
+        function carregarCarnes() {
+            // Buscar categoria de CARNES
+            const catCarnes = CATS.find(c => c.nome === "Carnes" || c.nome.toLowerCase().includes("carne"));
             
-            const carnes = PRODS.filter(p => p.categoria_id === catCarne.id && p.disponivel !== false);
+            const lista = document.getElementById('lista-carnes');
+            if (!lista || !catCarnes) {
+                console.warn("Categoria de Carnes não encontrada ou lista não existe");
+                lista.innerHTML = '<div class="text-center text-gray-500 text-sm p-4">Carnes não disponíveis no momento</div>';
+                return;
+            }
+            
+            // Buscar produtos da categoria Carnes
+            const carnes = PRODS.filter(p => {
+                return p.categoria_id === catCarnes.id && p.disponivel !== false;
+            });
+            
+            console.log("Carnes encontradas (da categoria Carnes):", carnes.length, "categoria ID:", catCarnes.id);
+            
+            if (carnes.length === 0) {
+                lista.innerHTML = '<div class="text-center text-gray-500 text-sm p-4">Nenhuma carne disponível</div>';
+                return;
+            }
             
             let html = '';
             carnes.forEach(p => {
+                const jaSelecionado = burgerMontado.carne?.id === p.id;
                 html += `
                 <div onclick="selecionarCarne('${p.id}','${p.nome.replace(/'/g, "\\'")}',${p.preco || 0},this)" 
-                     class="bg-amber-50 p-3 rounded-xl border ${burgerMontado.carne?.id === p.id ? 'border-amber-500 bg-amber-100' : 'border-amber-200'} flex justify-between font-bold text-xs uppercase mb-1 shadow-sm hover:bg-amber-100 transition cursor-pointer">
-                    <span>${p.nome}</span>
-                    <span>+R$ ${Number(p.preco || 0).toFixed(2)}</span>
+                     class="bg-orange-50 p-3 rounded-xl border ${jaSelecionado ? 'border-orange-500 bg-orange-100' : 'border-orange-200'} flex justify-between font-bold text-xs uppercase mb-1 shadow-sm hover:bg-orange-100 transition cursor-pointer">
+                    <span>${p.nome} ${jaSelecionado ? '✓' : ''}</span>
+                    <span class="text-[10px] text-gray-500">${p.descricao || ''}</span>
                 </div>`;
             });
             
@@ -1093,71 +1200,136 @@
         function selecionarCarne(id, nome, preco, el) {
             // Remover seleção anterior
             document.querySelectorAll('#lista-carnes div').forEach(div => {
-                div.classList.remove('border-amber-500', 'bg-amber-100');
-                div.classList.add('border-amber-200');
+                div.classList.remove('border-orange-500', 'bg-orange-100');
+                div.classList.add('border-orange-200');
             });
             
-            // Selecionar novo
-            el.classList.add('border-amber-500', 'bg-amber-100');
-            el.classList.remove('border-amber-200');
+            // Selecionar nova carne
+            el.classList.add('border-orange-500', 'bg-orange-100');
+            el.classList.remove('border-orange-200');
             
-            burgerMontado.carne = { id, nome, preco };
-            atualizarResumoMontador();
+            burgerMontado.carne = { id, nome, preco: parseFloat(preco) };
+            atualizarResumoBurger();
         }
 
-        function carregarEtapaQueijo() {
-            const catQueijo = CATS.find(c => c.nome === "Queijos");
-            const lista = document.getElementById('lista-queijos');
-            if (!lista || !catQueijo) return;
+        function carregarPaes() {
+            // Buscar categoria Pães
+            const catPaes = CATS.find(c => c.nome === "Pães");
             
-            const queijos = PRODS.filter(p => p.categoria_id === catQueijo.id && p.disponivel !== false);
+            const lista = document.getElementById('lista-paes');
+            if (!lista) {
+                lista.innerHTML = '<div class="text-center text-gray-500 text-sm p-4">Pães não disponíveis no momento</div>';
+                return;
+            }
             
+            // Se não tiver categoria Pães, criar pães padrão
+            let paes = [];
+            if (catPaes) {
+                paes = PRODS.filter(p => p.categoria_id === catPaes.id && p.disponivel !== false);
+            }
+            
+            // Se não houver pães, mostrar opções padrão
+            if (paes.length === 0) {
+                // Pães padrão
+                const paesPadrao = [
+                    { id: 'pao-brioche', nome: "Pão Brioche", preco: 0 },
+                    { id: 'pao-australiano', nome: "Pão Australiano", preco: 2.00 },
+                    { id: 'pao-integral', nome: "Pão Integral", preco: 2.50 }
+                ];
+                
+                let html = '';
+                paesPadrao.forEach(p => {
+                    const jaSelecionado = burgerMontado.pao?.id === p.id;
+                    html += `
+                    <div onclick="selecionarPao('${p.id}','${p.nome.replace(/'/g, "\\'")}',${p.preco || 0},this)" 
+                         class="bg-orange-50 p-3 rounded-xl border ${jaSelecionado ? 'border-orange-500 bg-orange-100' : 'border-orange-200'} flex justify-between font-bold text-xs uppercase mb-1 shadow-sm hover:bg-orange-100 transition cursor-pointer">
+                        <span>${p.nome} ${jaSelecionado ? '✓' : ''}</span>
+                        <span>${p.preco > 0 ? '+R$ ' + Number(p.preco || 0).toFixed(2) : 'Grátis'}</span>
+                    </div>`;
+                });
+                
+                lista.innerHTML = html;
+                return;
+            }
+            
+            // Se houver pães no banco
             let html = '';
-            queijos.forEach(p => {
-                const jaSelecionado = burgerMontado.queijos.some(q => q.id === p.id);
+            paes.forEach(p => {
+                const jaSelecionado = burgerMontado.pao?.id === p.id;
                 html += `
-                <div onclick="toggleQueijo('${p.id}','${p.nome.replace(/'/g, "\\'")}',${p.preco || 0},this)" 
-                     class="bg-amber-50 p-3 rounded-xl border ${jaSelecionado ? 'border-amber-500 bg-amber-100' : 'border-amber-200'} flex justify-between font-bold text-xs uppercase mb-1 shadow-sm hover:bg-amber-100 transition cursor-pointer">
+                <div onclick="selecionarPao('${p.id}','${p.nome.replace(/'/g, "\\'")}',${p.preco || 0},this)" 
+                     class="bg-orange-50 p-3 rounded-xl border ${jaSelecionado ? 'border-orange-500 bg-orange-100' : 'border-orange-200'} flex justify-between font-bold text-xs uppercase mb-1 shadow-sm hover:bg-orange-100 transition cursor-pointer">
                     <span>${p.nome} ${jaSelecionado ? '✓' : ''}</span>
-                    <span>+R$ ${Number(p.preco || 0).toFixed(2)}</span>
+                    <span>${p.preco > 0 ? '+R$ ' + Number(p.preco || 0).toFixed(2) : 'Grátis'}</span>
                 </div>`;
             });
             
             lista.innerHTML = html;
         }
 
-        function toggleQueijo(id, nome, preco, el) {
-            const index = burgerMontado.queijos.findIndex(q => q.id === id);
+        function selecionarPao(id, nome, preco, el) {
+            // Remover seleção anterior
+            document.querySelectorAll('#lista-paes div').forEach(div => {
+                div.classList.remove('border-orange-500', 'bg-orange-100');
+                div.classList.add('border-orange-200');
+            });
             
-            if (index === -1) {
-                // Adicionar
-                burgerMontado.queijos.push({ id, nome, preco });
-                el.classList.add('border-amber-500', 'bg-amber-100');
-                el.querySelector('span:first-child').innerHTML = `${nome} ✓`;
-            } else {
-                // Remover
-                burgerMontado.queijos.splice(index, 1);
-                el.classList.remove('border-amber-500', 'bg-amber-100');
-                el.classList.add('border-amber-200');
-                el.querySelector('span:first-child').innerHTML = nome;
-            }
+            // Selecionar novo pão
+            el.classList.add('border-orange-500', 'bg-orange-100');
+            el.classList.remove('border-orange-200');
             
-            atualizarResumoMontador();
+            burgerMontado.pao = { id, nome, preco };
+            atualizarResumoBurger();
         }
 
-        function carregarEtapaAdicionais() {
-            const catAdicional = CATS.find(c => c.nome === "Adicionais");
-            const lista = document.getElementById('lista-adicionais');
-            if (!lista || !catAdicional) return;
+        function carregarAdicionaisBurger() {
+            // Buscar categoria Adicionais
+            const catAdicionais = CATS.find(c => c.nome === "Adicionais");
             
-            const adicionais = PRODS.filter(p => p.categoria_id === catAdicional.id && p.disponivel !== false);
+            const lista = document.getElementById('lista-adicionais-burger');
+            if (!lista) {
+                lista.innerHTML = '<div class="text-center text-gray-500 text-sm p-4">Adicionais não disponíveis no momento</div>';
+                return;
+            }
             
+            // Se não tiver categoria Adicionais, criar adicionais padrão
+            let adicionais = [];
+            if (catAdicionais) {
+                adicionais = PRODS.filter(p => p.categoria_id === catAdicionais.id && p.disponivel !== false);
+            }
+            
+            // Se não houver adicionais, mostrar opções padrão
+            if (adicionais.length === 0) {
+                // Adicionais padrão
+                const adicionaisPadrao = [
+                    { id: 'bacon', nome: "Bacon Extra", preco: 5.00 },
+                    { id: 'queijo', nome: "Queijo Extra", preco: 4.00 },
+                    { id: 'ovo', nome: "Ovo", preco: 3.00 },
+                    { id: 'cheddar', nome: "Cheddar", preco: 4.50 }
+                ];
+                
+                let html = '';
+                adicionaisPadrao.forEach(p => {
+                    const jaSelecionado = burgerMontado.adicionais.some(a => a.id === p.id);
+                    html += `
+                    <div onclick="toggleAdicionalBurger('${p.id}','${p.nome.replace(/'/g, "\\'")}',${p.preco || 0},this)" 
+                         class="bg-orange-50 p-3 rounded-xl border ${jaSelecionado ? 'border-orange-500 bg-orange-100' : 'border-orange-200'} flex justify-between font-bold text-xs uppercase mb-1 shadow-sm hover:bg-orange-100 transition cursor-pointer">
+                        <span>${p.nome} ${jaSelecionado ? '✓' : ''}</span>
+                        <span>+R$ ${Number(p.preco || 0).toFixed(2)}</span>
+                    </div>`;
+                });
+                
+                lista.innerHTML = html;
+                return;
+            }
+            
+            // Se houver adicionais no banco
             let html = '';
             adicionais.forEach(p => {
                 const jaSelecionado = burgerMontado.adicionais.some(a => a.id === p.id);
                 html += `
-                <div onclick="toggleAdicional('${p.id}','${p.nome.replace(/'/g, "\\'")}',${p.preco || 0},this)" 
-                     class="bg-amber-50 p-3 rounded-xl border ${jaSelecionado ? 'border-amber-500 bg-amber-100' : 'border-amber-200'} flex justify-between font-bold text-xs uppercase mb-1 shadow-sm hover:bg-amber-100 transition cursor-pointer">
+                <div onclick="toggleAdicionalBurger('${p.id}','${p.nome.replace(/'/g, "\\'")}',${p.preco || 0},this)" 
+                     class="bg-orange-50 p-3 rounded-xl border ${jaSelecionado ? 'border-orange-500 bg-orange-100' : 'border-orange-200'} flex justify-between font-bold text-xs uppercase mb-1 shadow-sm hover:bg-orange-100 transition cursor-pointer">
                     <span>${p.nome} ${jaSelecionado ? '✓' : ''}</span>
                     <span>+R$ ${Number(p.preco || 0).toFixed(2)}</span>
                 </div>`;
@@ -1166,182 +1338,89 @@
             lista.innerHTML = html;
         }
 
-        function toggleAdicional(id, nome, preco, el) {
+        function toggleAdicionalBurger(id, nome, preco, el) {
             const index = burgerMontado.adicionais.findIndex(a => a.id === id);
             
             if (index === -1) {
                 // Adicionar
                 burgerMontado.adicionais.push({ id, nome, preco });
-                el.classList.add('border-amber-500', 'bg-amber-100');
+                el.classList.add('border-orange-500', 'bg-orange-100');
                 el.querySelector('span:first-child').innerHTML = `${nome} ✓`;
             } else {
                 // Remover
                 burgerMontado.adicionais.splice(index, 1);
-                el.classList.remove('border-amber-500', 'bg-amber-100');
-                el.classList.add('border-amber-200');
+                el.classList.remove('border-orange-500', 'bg-orange-100');
+                el.classList.add('border-orange-200');
                 el.querySelector('span:first-child').innerHTML = nome;
             }
             
-            atualizarResumoMontador();
+            atualizarResumoBurger();
         }
 
-        function carregarEtapaMolhos() {
-            const catMolho = CATS.find(c => c.nome === "Molhos");
-            const lista = document.getElementById('lista-molhos');
-            if (!lista || !catMolho) return;
-            
-            const molhos = PRODS.filter(p => p.categoria_id === catMolho.id && p.disponivel !== false);
-            
-            let html = '';
-            molhos.forEach(p => {
-                const jaSelecionado = burgerMontado.molhos.some(m => m.id === p.id);
-                html += `
-                <div onclick="toggleMolho('${p.id}','${p.nome.replace(/'/g, "\\'")}',${p.preco || 0},this)" 
-                     class="bg-amber-50 p-3 rounded-xl border ${jaSelecionado ? 'border-amber-500 bg-amber-100' : 'border-amber-200'} flex justify-between font-bold text-xs uppercase mb-1 shadow-sm hover:bg-amber-100 transition cursor-pointer">
-                    <span>${p.nome} ${jaSelecionado ? '✓' : ''}</span>
-                    <span>+R$ ${Number(p.preco || 0).toFixed(2)}</span>
-                </div>`;
-            });
-            
-            lista.innerHTML = html;
-        }
-
-        function toggleMolho(id, nome, preco, el) {
-            const index = burgerMontado.molhos.findIndex(m => m.id === id);
-            
-            if (index === -1) {
-                // Adicionar
-                burgerMontado.molhos.push({ id, nome, preco });
-                el.classList.add('border-amber-500', 'bg-amber-100');
-                el.querySelector('span:first-child').innerHTML = `${nome} ✓`;
-            } else {
-                // Remover
-                burgerMontado.molhos.splice(index, 1);
-                el.classList.remove('border-amber-500', 'bg-amber-100');
-                el.classList.add('border-amber-200');
-                el.querySelector('span:first-child').innerHTML = nome;
-            }
-            
-            atualizarResumoMontador();
-        }
-
-        function atualizarResumoMontador() {
+        function atualizarResumoBurger() {
             // Calcular preço total
-            let precoTotal = 0;
-            if (burgerMontado.pao) precoTotal += burgerMontado.pao.preco;
+            let precoTotal = burgerMontado.precoTamanho || 0;
             if (burgerMontado.carne) precoTotal += burgerMontado.carne.preco;
-            burgerMontado.queijos.forEach(q => precoTotal += q.preco);
+            if (burgerMontado.pao) precoTotal += burgerMontado.pao.preco;
             burgerMontado.adicionais.forEach(a => precoTotal += a.preco);
-            burgerMontado.molhos.forEach(m => precoTotal += m.preco);
             
             burgerMontado.precoTotal = precoTotal;
             
             // Atualizar UI
-            document.getElementById('preco-montador').innerText = `R$ ${precoTotal.toFixed(2)}`;
-            document.getElementById('resumo-pao').innerHTML = `Pão: ${burgerMontado.pao ? burgerMontado.pao.nome : '--'}`;
-            document.getElementById('resumo-carne').innerHTML = `Carne: ${burgerMontado.carne ? burgerMontado.carne.nome : '--'}`;
-            document.getElementById('resumo-queijo').innerHTML = `Queijo: ${burgerMontado.queijos.length > 0 ? burgerMontado.queijos.map(q => q.nome).join(', ') : '--'}`;
-            document.getElementById('resumo-adicionais').innerHTML = `Adicionais: ${burgerMontado.adicionais.length > 0 ? burgerMontado.adicionais.map(a => a.nome).join(', ') : '--'}`;
-            document.getElementById('resumo-molhos').innerHTML = `Molhos: ${burgerMontado.molhos.length > 0 ? burgerMontado.molhos.map(m => m.nome).join(', ') : '--'}`;
+            document.getElementById('preco-montador-burger').innerText = `R$ ${precoTotal.toFixed(2)}`;
+            
+            const tamanhoNome = burgerMontado.tamanho ? burgerMontado.tamanho.nome : '--';
+            const tamanhoPreco = burgerMontado.precoTamanho || 0;
+            document.getElementById('resumo-tamanho').innerHTML = `Tamanho: ${tamanhoNome} (R$ ${tamanhoPreco.toFixed(2)})`;
+            
+            document.getElementById('resumo-carne').innerHTML = `Carne: ${burgerMontado.carne ? burgerMontado.carne.nome + ' (R$ ' + burgerMontado.carne.preco.toFixed(2) + ')' : '--'}`;
+            document.getElementById('resumo-pao').innerHTML = `Pão: ${burgerMontado.pao ? burgerMontado.pao.nome + (burgerMontado.pao.preco > 0 ? ' (R$ ' + burgerMontado.pao.preco.toFixed(2) + ')' : '') : '--'}`;
+            document.getElementById('resumo-adicionais-burger').innerHTML = `Adicionais: ${burgerMontado.adicionais.length > 0 ? burgerMontado.adicionais.map(a => a.nome).join(', ') : '--'}`;
         }
 
-        function avancarEtapa() {
-            // Validar etapa atual
-            if (etapaAtual === 1 && !burgerMontado.pao) {
-                alert("Selecione um pão para continuar!");
+        function finalizarBurgerMontado() {
+            // Validar
+            if (!burgerMontado.tamanho) {
+                alert("Selecione um tamanho para o burger!");
                 return;
             }
-            if (etapaAtual === 2 && !burgerMontado.carne) {
-                alert("Selecione uma carne para continuar!");
-                return;
-            }
             
-            // Esconder etapa atual
-            document.getElementById(`etapa-${getNomeEtapa(etapaAtual)}`).classList.add('hidden');
-            
-            // Avançar etapa
-            etapaAtual++;
-            
-            // Mostrar botão voltar
-            document.getElementById('btn-voltar').classList.remove('hidden');
-            
-            // Carregar próxima etapa
-            if (etapaAtual <= 5) {
-                document.getElementById(`etapa-${getNomeEtapa(etapaAtual)}`).classList.remove('hidden');
-                
-                if (etapaAtual === 2) carregarEtapaCarne();
-                else if (etapaAtual === 3) carregarEtapaQueijo();
-                else if (etapaAtual === 4) carregarEtapaAdicionais();
-                else if (etapaAtual === 5) carregarEtapaMolhos();
-                
-                // Se for última etapa, mostrar botão finalizar
-                if (etapaAtual === 5) {
-                    document.getElementById('btn-avancar').classList.add('hidden');
-                    document.getElementById('btn-finalizar-montador').classList.remove('hidden');
-                }
-            }
-        }
-
-        function voltarEtapa() {
-            // Esconder etapa atual
-            document.getElementById(`etapa-${getNomeEtapa(etapaAtual)}`).classList.add('hidden');
-            
-            // Voltar etapa
-            etapaAtual--;
-            
-            // Mostrar etapa anterior
-            document.getElementById(`etapa-${getNomeEtapa(etapaAtual)}`).classList.remove('hidden');
-            
-            // Esconder botão voltar se for primeira etapa
-            if (etapaAtual === 1) {
-                document.getElementById('btn-voltar').classList.add('hidden');
-            }
-            
-            // Mostrar botão avançar se não for última etapa
-            if (etapaAtual < 5) {
-                document.getElementById('btn-avancar').classList.remove('hidden');
-                document.getElementById('btn-finalizar-montador').classList.add('hidden');
-            }
-        }
-
-        function getNomeEtapa(numero) {
-            switch(numero) {
-                case 1: return 'pao';
-                case 2: return 'carne';
-                case 3: return 'queijo';
-                case 4: return 'adicionais';
-                case 5: return 'molhos';
-                default: return 'pao';
-            }
-        }
-
-        function finalizarMontador() {
-            if (burgerMontado.precoTotal === 0) {
-                alert("Monte seu burger antes de finalizar!");
+            if (!burgerMontado.carne) {
+                alert("Selecione uma carne!");
                 return;
             }
             
             // Criar nome descritivo para o burger montado
-            const nomeBurger = `BURGER MONTADO (${burgerMontado.pao.nome} + ${burgerMontado.carne.nome})`;
+            const nomeBurger = `BURGER ${burgerMontado.tamanho.nome} (${burgerMontado.carne.nome})`;
+            
+            // Adicionar detalhes extras
+            let descricao = "";
+            if (burgerMontado.pao && burgerMontado.pao.nome !== "Pão Brioche") {
+                descricao += `Pão: ${burgerMontado.pao.nome}. `;
+            }
+            if (burgerMontado.adicionais.length > 0) {
+                descricao += `Adicionais: ${burgerMontado.adicionais.map(a => a.nome).join(', ')}`;
+            }
             
             // Adicionar ao carrinho
             CARRINHO.push({
                 id: `burger-montado-${Date.now()}`,
                 nome: nomeBurger,
+                descricao: descricao,
                 preco: burgerMontado.precoTotal,
                 tipo: 'burger-montado',
                 detalhes: burgerMontado
             });
             
             updateCartFooter();
-            fecharMontador();
+            fecharMontadorBurger();
             
             alert(`Burger montado adicionado ao carrinho! R$ ${burgerMontado.precoTotal.toFixed(2)}`);
         }
 
-        function fecharMontador() {
-            document.getElementById('modal-montador').classList.add('hidden');
-            resetarMontador();
+        function fecharMontadorBurger() {
+            document.getElementById('modal-montador-burger').classList.add('hidden');
+            resetarMontadorBurger();
         }
 
         // ==================== FUNÇÕES DE CHECKOUT ====================
@@ -1354,7 +1433,7 @@
             
             // Verificar pedido mínimo
             const total = CARRINHO.reduce((a, b) => a + Number(b.preco || 0), 0);
-            const pedidoMinimo = CONFIG.pedido_minimo || 25;
+            const pedidoMinimo = CONFIG.pedido_minimo || 35;
             
             if (total < pedidoMinimo) {
                 alert(`Pedido mínimo: R$ ${pedidoMinimo.toFixed(2)}\nFaltam: R$ ${(pedidoMinimo - total).toFixed(2)}`);
@@ -1392,14 +1471,15 @@
             
             CARRINHO.forEach((item, index) => {
                 html += `
-                <div class="flex justify-between border-b border-amber-100 pb-2 items-center">
+                <div class="flex justify-between border-b border-orange-100 pb-2 items-center">
                     <div>
                         <span class="font-black">${item.nome}</span>
                         ${item.descricao ? `<div class="text-[9px] text-gray-500">${item.descricao}</div>` : ''}
+                        ${item.tipo === 'burger-montado' ? `<div class="text-[8px] text-orange-600">Burger Montado</div>` : ''}
                     </div>
                     <div class="flex items-center gap-2">
-                        <span class="text-amber-600 font-black">R$ ${Number(item.preco || 0).toFixed(2)}</span>
-                        <button onclick="removeCartCheckout(${index})" class="text-red-500 text-xs hover:text-red-700">
+                        <span class="text-orange-600 font-black">R$ ${Number(item.preco || 0).toFixed(2)}</span>
+                        <button onclick="removeCartCheckout(${index})" class="text-orange-500 text-xs hover:text-orange-700">
                             <i class="fas fa-times"></i>
                         </button>
                     </div>
@@ -1431,7 +1511,7 @@
                 const btn = document.getElementById(`btn-m-${x}`);
                 if (btn) {
                     if (x === m) {
-                        btn.className = "p-3 text-[9px] font-black rounded-xl bg-white shadow-sm border border-amber-200 text-black uppercase";
+                        btn.className = "p-3 text-[9px] font-black rounded-xl bg-white shadow-sm border border-orange-200 text-black uppercase";
                     } else {
                         btn.className = "p-3 text-[9px] font-black rounded-xl text-gray-400 uppercase";
                     }
@@ -1456,21 +1536,27 @@
 
         function renderCheckoutTotal() {
             const sub = CARRINHO.reduce((a, b) => a + Number(b.preco || 0), 0);
-            const final = sub + tFRETE - vCUPOM;
+            
+            // CORREÇÃO: Se modo delivery mas não calculou frete, mostrar 0
+            const frete = (modoConsumo === 'delivery' && gpsOk) ? tFRETE : 0;
+            
+            // CORREÇÃO: REMOVER DESCONTO AUTOMÁTICO DO PIX
+            // Apenas aplicar desconto do cupom, sem desconto automático
+            const final = sub + frete - vCUPOM;
             const totalFinal = Math.max(0, final);
             
-            // Aplicar desconto de 5% para Pix
-            const pagamento = document.getElementById('f-pag').value;
-            const descontoPix = pagamento === 'Pix' ? totalFinal * 0.05 : 0;
-            const totalComDesconto = totalFinal - descontoPix;
+            // Usar totalFinal direto (sem desconto Pix)
+            const totalComDesconto = totalFinal;
             
             document.getElementById('res-total').innerText = `R$ ${totalComDesconto.toFixed(2)}`;
             
-            if (pagamento === 'Pix') {
-                document.getElementById('div-desconto-txt').classList.remove('hidden');
-                document.getElementById('txt-val-cupom').innerText = `- R$ ${descontoPix.toFixed(2)} (5% PIX)`;
+            // Mostrar desconto do cupom
+            const cupomDiv = document.getElementById('div-desconto-txt');
+            if (vCUPOM > 0) {
+                cupomDiv.classList.remove('hidden');
+                document.getElementById('txt-val-cupom').innerText = `Cupom: -R$ ${vCUPOM.toFixed(2)}`;
             } else {
-                document.getElementById('div-desconto-txt').classList.add('hidden');
+                cupomDiv.classList.add('hidden');
             }
         }
 
@@ -1492,7 +1578,7 @@
                     latCli = pos.coords.latitude;
                     lngCli = pos.coords.longitude;
                     
-                    if (!CONFIG.lat_pizzaria || !CONFIG.lng_pizzaria) {
+                    if (!CONFIG.lat_hamburgueria || !CONFIG.lng_hamburgueria) {
                         alert("A hamburgueria ainda não configurou sua localização. Entre em contato diretamente.");
                         btn.innerText = textoOriginal;
                         btn.disabled = false;
@@ -1501,10 +1587,10 @@
                     
                     // Calcular distância
                     const R = 6371;
-                    const lat1 = Number(CONFIG.lat_pizzaria || 0) * Math.PI / 180;
+                    const lat1 = Number(CONFIG.lat_hamburgueria || 0) * Math.PI / 180;
                     const lat2 = latCli * Math.PI / 180;
-                    const dLat = (latCli - CONFIG.lat_pizzaria) * Math.PI / 180;
-                    const dLon = (lngCli - CONFIG.lng_pizzaria) * Math.PI / 180;
+                    const dLat = (latCli - CONFIG.lat_hamburgueria) * Math.PI / 180;
+                    const dLon = (lngCli - CONFIG.lng_hamburgueria) * Math.PI / 180;
                     
                     const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
                               Math.cos(lat1) * Math.cos(lat2) *
@@ -1553,7 +1639,7 @@
             const totalStr = document.getElementById('res-total').innerText;
             
             // Validações
-            if (!gpsOk && modoConsumo === 'delivery') {
+            if (modoConsumo === 'delivery' && !gpsOk) {
                 alert("📍 É necessário calcular o frete pelo GPS para delivery!");
                 return;
             }
@@ -1571,9 +1657,20 @@
                 return;
             }
             
+            // Verificar endereço para delivery
+            if (modoConsumo === 'delivery') {
+                const rua = document.getElementById('f-rua').value.trim();
+                const bairro = document.getElementById('f-bairro').value.trim();
+                
+                if (!rua || !bairro) {
+                    alert("Para delivery, preencha o endereço completo!");
+                    return;
+                }
+            }
+            
             // Verificar pedido mínimo
             const total = CARRINHO.reduce((a, b) => a + Number(b.preco || 0), 0);
-            const pedidoMinimo = CONFIG.pedido_minimo || 25;
+            const pedidoMinimo = CONFIG.pedido_minimo || 35;
             if (total < pedidoMinimo) {
                 alert(`Pedido mínimo: R$ ${pedidoMinimo.toFixed(2)}\nFaltam: R$ ${(pedidoMinimo - total).toFixed(2)}`);
                 return;
@@ -1588,7 +1685,6 @@
             // Preparar pedido
             const totalFinal = parseFloat(totalStr.replace('R$ ', '').replace('.', '').replace(',', '.'));
             const pagamento = document.getElementById('f-pag').value;
-            const descontoPix = pagamento === 'Pix' ? totalFinal * 0.05 : 0;
             
             const pedido = {
                 cliente_nome: nome,
@@ -1607,7 +1703,7 @@
                 taxa_entrega: tFRETE,
                 lat_cli: latCli,
                 lng_cli: lngCli,
-                desconto: vCUPOM + descontoPix,
+                desconto: vCUPOM, // APENAS desconto do cupom, sem desconto Pix
                 modo_consumo: modoConsumo,
                 tipo: 'hamburgueria'
             };
@@ -1631,7 +1727,7 @@
                 const url = `${window.location.origin}${window.location.pathname}?pedido=${docRef.id}`;
                 const maps = modoConsumo === 'delivery' ? `\n📍 *Mapa:* https://www.google.com/maps?q=${latCli},${lngCli}` : "";
                 
-                const msg = `*🍔 NOVO PEDIDO - ${CONFIG.nome_pizzaria || 'Master Burger'}*\n` +
+                const msg = `*🍔 NOVO PEDIDO - ${CONFIG.nome_hamburgueria || 'Hamburgueria'}*\n` +
                            `═══════════════════════════\n` +
                            `*Cliente:* ${nome}\n` +
                            `*WhatsApp:* ${whatsapp}\n` +
@@ -1642,11 +1738,11 @@
                            `*ITENS DO PEDIDO:*\n${itensTxt}\n` +
                            `═══════════════════════════\n` +
                            `*Taxa entrega:* R$ ${tFRETE.toFixed(2)}\n` +
-                           `*Desconto:* R$ ${(vCUPOM + descontoPix).toFixed(2)}\n` +
+                           `*Desconto:* R$ ${vCUPOM.toFixed(2)}\n` +
                            `*TOTAL:* ${totalStr}${maps}\n\n` +
                            `*Pagamento:* ${pagamento}${pedido.troco && pedido.troco !== 'Não solicitado' ? ` (Troco para R$ ${pedido.troco})` : ''}\n\n` +
                            `🛰️ *Acompanhe seu pedido:* ${url}\n` +
-                           `⏱️ *Tempo estimado:* 30-40 minutos`;
+                           `⏱️ *Tempo estimado:* 40-50 minutos`;
                 
                 // Salvar dados do cliente
                 localStorage.setItem('burger_memoria', JSON.stringify({
@@ -1771,7 +1867,7 @@
             const b = document.getElementById('cli-status-loja');
             if (!b) return;
             
-            if (CONFIG.loja_aberta) {
+            if (CONFIG.loja_aberta !== false) {
                 b.innerText = "● ABERTO AGORA";
                 b.className = "inline-block px-4 py-1.5 rounded-full text-[9px] font-black mt-2 border text-green-600 bg-green-50 shadow-sm border-green-200";
             } else {
@@ -1784,7 +1880,7 @@
 
         function switchTab(tab) {
             // Atualizar botões das tabs
-            ['pedidos', 'produtos', 'categorias', 'cupons', 'config', 'promocoes'].forEach(t => {
+            ['pedidos', 'produtos', 'categorias', 'cupons', 'config', 'promocoes', 'tamanhos', 'especiais'].forEach(t => {
                 const btn = document.getElementById(`tab-${t}`);
                 if (btn) {
                     if (t === tab) {
@@ -1796,7 +1892,7 @@
             });
             
             // Atualizar conteúdo
-            ['pedidos', 'produtos', 'categorias', 'cupons', 'config', 'promocoes'].forEach(t => {
+            ['pedidos', 'produtos', 'categorias', 'cupons', 'config', 'promocoes', 'tamanhos', 'especiais'].forEach(t => {
                 const sec = document.getElementById(`sec-${t}`);
                 if (sec) {
                     if (t === tab) {
@@ -1818,6 +1914,10 @@
                 renderConfigADM();
             } else if (tab === 'promocoes') {
                 renderPromocoesADM();
+            } else if (tab === 'tamanhos') {
+                renderTamanhosADM();
+            } else if (tab === 'especiais') {
+                renderEspeciaisADM();
             }
         }
 
@@ -1890,7 +1990,7 @@
             if (pedidos.length === 0) {
                 lista.innerHTML = `
                     <div class="bg-white p-8 rounded-[35px] shadow-sm text-center">
-                        <div class="text-amber-400 mb-2">📭</div>
+                        <div class="text-orange-400 mb-2">📭</div>
                         <p class="text-gray-500 font-bold">Nenhum pedido encontrado</p>
                         <p class="text-gray-400 text-sm">Os pedidos aparecerão aqui quando forem feitos.</p>
                     </div>`;
@@ -1943,7 +2043,7 @@
                     <div class="bg-white p-5 rounded-[35px] shadow-sm mb-4 border-l-[12px] status-${(p.status || 'Novo').replace(/ /g, '')}">
                         <div class="flex justify-between items-center font-black text-[10px] mb-2 text-black">
                             <span>${p.cliente_nome || "Cliente não informado"}</span>
-                            <span class="bg-gray-900 text-amber-400 px-2 py-1 rounded-full text-[8px] uppercase tracking-tighter">${p.status || 'Novo'}</span>
+                            <span class="bg-gray-900 text-orange-400 px-2 py-1 rounded-full text-[8px] uppercase tracking-tighter">${p.status || 'Novo'}</span>
                         </div>
                         <div class="text-[9px] text-gray-500 mb-1">${dataHora}</div>
                         <div class="text-[9px] font-bold border-y border-dashed py-3 my-2 italic tracking-tighter text-gray-600">
@@ -1960,16 +2060,17 @@
                                         <i class="fab fa-whatsapp"></i>
                                     </button>` : ''
                                 }
-                                <select onchange="updateStatus('${p.id}', this.value)" class="text-[9px] bg-gray-900 text-amber-400 p-2 rounded-xl font-bold">
+                                <select onchange="updateStatus('${p.id}', this.value)" class="text-[9px] bg-gray-900 text-orange-400 p-2 rounded-xl font-bold">
                                     <option value="">Status</option>
                                     <option value="Novo" ${p.status === 'Novo' ? 'selected' : ''}>Novo</option>
                                     <option value="Preparando" ${p.status === 'Preparando' ? 'selected' : ''}>Preparando</option>
+                                    <option value="Assando" ${p.status === 'Assando' ? 'selected' : ''}>Assando</option>
                                     <option value="Pronto" ${p.status === 'Pronto' ? 'selected' : ''}>Pronto</option>
                                     <option value="Saiu" ${p.status === 'Saiu' ? 'selected' : ''}>Saiu</option>
                                     <option value="Finalizado" ${p.status === 'Finalizado' ? 'selected' : ''}>Finalizado</option>
                                     <option value="Cancelado" ${p.status === 'Cancelado' ? 'selected' : ''}>Cancelado</option>
                                 </select>
-                                <button onclick="apagarPedido('${p.id}')" class="bg-red-50 text-red-500 p-2 rounded-xl shadow-sm hover:bg-red-100 transition">
+                                <button onclick="apagarPedido('${p.id}')" class="bg-orange-50 text-orange-500 p-2 rounded-xl shadow-sm hover:bg-orange-100 transition">
                                     <i class="fas fa-trash-alt text-xs"></i>
                                 </button>
                             </div>
@@ -1993,7 +2094,7 @@
                 // Gerar conteúdo para impressão
                 let html = `
                     <div class="mb-4">
-                        <h2 class="text-xl font-black">${CONFIG.nome_pizzaria || 'Master Burger'}</h2>
+                        <h2 class="text-xl font-black">${CONFIG.nome_hamburgueria || 'Hamburgueria'}</h2>
                         <div class="text-sm">Pedido #${id.slice(-6)}</div>
                         <div class="text-xs">${new Date(pedido.created_at).toLocaleString('pt-BR')}</div>
                     </div>
@@ -2132,11 +2233,40 @@
             try {
                 await loadData(); // Recarregar produtos
                 
+                // Filtrar categorias especiais (Carnes, Pães e Adicionais)
+                const catCarnes = CATS.find(c => c.nome === "Carnes");
+                const catPaes = CATS.find(c => c.nome === "Pães");
+                const catAdicionais = CATS.find(c => c.nome === "Adicionais");
+                
                 let html = `
                     <div class="flex justify-between items-center mb-4">
                         <h3 class="font-bebas text-xl text-gray-800">Produtos do Cardápio</h3>
                         <button onclick="novoProduto()" class="bg-green-600 text-white px-4 py-2 rounded-xl text-[10px] font-black uppercase hover:bg-green-700 transition">+ Novo Produto</button>
-                    </div>`;
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-bold text-sm text-gray-700 mb-3">Categorias Especiais</h4>
+                        <div class="grid grid-cols-3 gap-3">
+                            <div class="bg-orange-50 p-4 rounded-xl">
+                                <div class="font-black text-[10px] uppercase text-orange-600 mb-1">CARNES</div>
+                                ${catCarnes ? `<div class="text-xs">${PRODS.filter(p => p.categoria_id === catCarnes.id).length} itens</div>` : '<div class="text-xs text-gray-500">Categoria não criada</div>'}
+                                ${catCarnes ? `<button onclick="novoProdutoEspecial('${catCarnes.id}')" class="mt-2 text-[10px] bg-orange-100 text-orange-700 px-3 py-1 rounded-lg font-bold hover:bg-orange-200 transition">+ Nova Carne</button>` : ''}
+                            </div>
+                            <div class="bg-amber-50 p-4 rounded-xl">
+                                <div class="font-black text-[10px] uppercase text-amber-600 mb-1">PÃES</div>
+                                ${catPaes ? `<div class="text-xs">${PRODS.filter(p => p.categoria_id === catPaes.id).length} itens</div>` : '<div class="text-xs text-gray-500">Categoria não criada</div>'}
+                                ${catPaes ? `<button onclick="novoProdutoEspecial('${catPaes.id}')" class="mt-2 text-[10px] bg-amber-100 text-amber-700 px-3 py-1 rounded-lg font-bold hover:bg-amber-200 transition">+ Novo Pão</button>` : ''}
+                            </div>
+                            <div class="bg-blue-50 p-4 rounded-xl">
+                                <div class="font-black text-[10px] uppercase text-blue-600 mb-1">ADICIONAIS</div>
+                                ${catAdicionais ? `<div class="text-xs">${PRODS.filter(p => p.categoria_id === catAdicionais.id).length} itens</div>` : '<div class="text-xs text-gray-500">Categoria não criada</div>'}
+                                ${catAdicionais ? `<button onclick="novoProdutoEspecial('${catAdicionais.id}')" class="mt-2 text-[10px] bg-blue-100 text-blue-700 px-3 py-1 rounded-lg font-bold hover:bg-blue-200 transition">+ Novo Adicional</button>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h4 class="font-bold text-sm text-gray-700 mb-3">Todos os Produtos</h4>`;
                 
                 if (PRODS.length === 0) {
                     html += `<div class="bg-white p-8 rounded-[35px] shadow-sm text-center text-gray-500">Nenhum produto cadastrado</div>`;
@@ -2144,32 +2274,33 @@
                     PRODS.forEach(p => {
                         const cat = CATS.find(c => c.id === p.categoria_id);
                         const catNome = cat ? cat.nome : 'Sem categoria';
+                        const isEspecial = catNome === "Carnes" || catNome === "Pães" || catNome === "Adicionais";
                         
                         html += `
-                        <div class="bg-white p-4 rounded-[25px] shadow-sm mb-3 flex justify-between items-center">
+                        <div class="bg-white p-4 rounded-[25px] shadow-sm mb-3 flex justify-between items-center ${isEspecial ? 'border-l-4 border-orange-500' : ''}">
                             <div class="flex-1">
                                 <div class="flex items-center gap-3">
-                                    <div class="w-12 h-12 rounded-xl overflow-hidden">
+                                    <div class="w-12 h-12 rounded-xl overflow-hidden ${isEspecial ? 'bg-orange-100' : 'bg-gray-100'}">
                                         <img src="${p.imagem_url || 'https://cdn-icons-png.flaticon.com/512/3075/3075977.png'}" class="w-full h-full object-cover" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3075/3075977.png'">
                                     </div>
                                     <div>
-                                        <div class="font-black text-[11px] uppercase text-gray-800">${p.nome}</div>
+                                        <div class="font-black text-[11px] uppercase text-gray-800">${p.nome} ${isEspecial ? '🔧' : ''}</div>
                                         <div class="text-[9px] text-gray-400 line-clamp-1">${p.descricao || ''}</div>
                                         <div class="flex gap-2 mt-1">
-                                            <span class="text-[8px] bg-amber-100 text-amber-800 px-2 py-1 rounded-full">${catNome}</span>
+                                            <span class="text-[8px] ${isEspecial ? 'bg-orange-100 text-orange-800' : 'bg-gray-100 text-gray-800'} px-2 py-1 rounded-full">${catNome}</span>
                                             <span class="text-[8px] ${p.disponivel !== false ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'} px-2 py-1 rounded-full">${p.disponivel !== false ? 'Disponível' : 'Indisponível'}</span>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="text-right">
-                                <div class="font-black text-lg text-amber-600 mb-1">R$ ${Number(p.preco || 0).toFixed(2)}</div>
+                                <div class="font-black text-lg ${isEspecial ? 'text-orange-600' : 'text-gray-800'} mb-1">R$ ${Number(p.preco || 0).toFixed(2)}</div>
                                 <div class="flex gap-1">
-                                    <button onclick="editarProduto('${p.id}')" class="bg-amber-100 text-amber-700 p-2 rounded-lg hover:bg-amber-200 transition"><i class="fas fa-edit text-xs"></i></button>
+                                    <button onclick="editarProduto('${p.id}')" class="bg-orange-100 text-orange-700 p-2 rounded-lg hover:bg-orange-200 transition"><i class="fas fa-edit text-xs"></i></button>
                                     <button onclick="toggleDisponibilidade('${p.id}', ${p.disponivel !== false})" class="bg-gray-100 text-gray-700 p-2 rounded-lg hover:bg-gray-200 transition">
                                         <i class="fas ${p.disponivel !== false ? 'fa-toggle-on text-green-500' : 'fa-toggle-off text-gray-400'}"></i>
                                     </button>
-                                    <button onclick="excluirProduto('${p.id}')" class="bg-red-100 text-red-600 p-2 rounded-lg hover:bg-red-200 transition"><i class="fas fa-trash text-xs"></i></button>
+                                    <button onclick="excluirProduto('${p.id}')" class="bg-orange-100 text-orange-600 p-2 rounded-lg hover:bg-orange-200 transition"><i class="fas fa-trash text-xs"></i></button>
                                 </div>
                             </div>
                         </div>`;
@@ -2179,7 +2310,37 @@
                 sec.innerHTML = html;
             } catch (error) {
                 console.error("Erro ao renderizar produtos:", error);
-                sec.innerHTML = `<div class="bg-red-50 text-red-600 p-4 rounded-xl">Erro ao carregar produtos: ${error.message}</div>`;
+                sec.innerHTML = `<div class="bg-orange-50 text-orange-600 p-4 rounded-xl">Erro ao carregar produtos: ${error.message}</div>`;
+            }
+        }
+
+        async function novoProdutoEspecial(categoriaId) {
+            try {
+                const categoria = CATS.find(c => c.id === categoriaId);
+                if (!categoria) return;
+                
+                const nome = prompt(`Nome do ${categoria.nome.toLowerCase()}:`);
+                if (!nome) return;
+                
+                const descricao = prompt(`Descrição (opcional):`);
+                const precoStr = prompt(`Preço (R$):`);
+                const preco = parseFloat(precoStr) || 0;
+                
+                const novoProd = {
+                    nome: nome,
+                    descricao: descricao || "",
+                    preco: preco,
+                    categoria_id: categoriaId,
+                    imagem_url: "",
+                    disponivel: true
+                };
+                
+                const docRef = await addDoc(collection(db, "produtos"), novoProd);
+                alert(`${categoria.nome} criado com sucesso! R$ ${preco.toFixed(2)}`);
+                renderProdutosADM();
+            } catch (error) {
+                console.error("Erro ao criar produto especial:", error);
+                alert("Erro ao criar produto!");
             }
         }
 
@@ -2340,8 +2501,8 @@
                                 </div>
                             </div>
                             <div class="flex gap-1">
-                                <button onclick="editarCategoria('${c.id}')" class="bg-amber-100 text-amber-700 p-2 rounded-lg hover:bg-amber-200 transition"><i class="fas fa-edit text-xs"></i></button>
-                                <button onclick="excluirCategoria('${c.id}')" class="bg-red-100 text-red-600 p-2 rounded-lg hover:bg-red-200 transition"><i class="fas fa-trash text-xs"></i></button>
+                                <button onclick="editarCategoria('${c.id}')" class="bg-orange-100 text-orange-700 p-2 rounded-lg hover:bg-orange-200 transition"><i class="fas fa-edit text-xs"></i></button>
+                                <button onclick="excluirCategoria('${c.id}')" class="bg-orange-100 text-orange-600 p-2 rounded-lg hover:bg-orange-200 transition"><i class="fas fa-trash text-xs"></i></button>
                             </div>
                         </div>
                     </div>`;
@@ -2360,7 +2521,7 @@
                 let subtipo = "";
                 
                 if (tipo === "montador") {
-                    const subtipos = ["pao", "carne", "queijo", "adicional", "molho"];
+                    const subtipos = ["carne", "pao", "adicional"];
                     const subtipoEscolhido = prompt(`Subtipo (${subtipos.join(", ")}):`);
                     if (subtipos.includes(subtipoEscolhido)) {
                         subtipo = subtipoEscolhido;
@@ -2474,7 +2635,7 @@
                                 <button onclick="toggleCupom('${c.id}', ${c.ativo !== false})" class="bg-gray-100 text-gray-700 p-2 rounded-lg hover:bg-gray-200 transition">
                                     <i class="fas ${c.ativo !== false ? 'fa-toggle-on text-green-500' : 'fa-toggle-off text-gray-400'}"></i>
                                 </button>
-                                <button onclick="excluirCupom('${c.id}')" class="bg-red-100 text-red-600 p-2 rounded-lg hover:bg-red-200 transition"><i class="fas fa-trash text-xs"></i></button>
+                                <button onclick="excluirCupom('${c.id}')" class="bg-orange-100 text-orange-600 p-2 rounded-lg hover:bg-orange-200 transition"><i class="fas fa-trash text-xs"></i></button>
                             </div>
                         </div>
                     </div>`;
@@ -2574,7 +2735,7 @@
                                 <div class="space-y-3">
                                     <div>
                                         <label class="text-[9px] font-bold text-gray-500">Nome da Hamburgueria</label>
-                                        <input id="cfg-nome" type="text" value="${CONFIG.nome_pizzaria || 'Master Burger'}" class="w-full p-3 bg-gray-50 rounded-xl border text-sm">
+                                        <input id="cfg-nome" type="text" value="${CONFIG.nome_hamburgueria || 'HAMBURGUERIA'}" class="w-full p-3 bg-gray-50 rounded-xl border text-sm">
                                     </div>
                                     <div>
                                         <label class="text-[9px] font-bold text-gray-500">WhatsApp da Loja</label>
@@ -2592,15 +2753,15 @@
                                 <div class="space-y-3">
                                     <div>
                                         <label class="text-[9px] font-bold text-gray-500">Pedido Mínimo (R$)</label>
-                                        <input id="cfg-minimo" type="number" step="0.01" value="${CONFIG.pedido_minimo || 25}" class="w-full p-3 bg-gray-50 rounded-xl border text-sm">
+                                        <input id="cfg-minimo" type="number" step="0.01" value="${CONFIG.pedido_minimo || 35}" class="w-full p-3 bg-gray-50 rounded-xl border text-sm">
                                     </div>
                                     <div>
                                         <label class="text-[9px] font-bold text-gray-500">Taxa Base do Frete (R$)</label>
-                                        <input id="cfg-taxa" type="number" step="0.01" value="${CONFIG.taxa_base || 5}" class="w-full p-3 bg-gray-50 rounded-xl border text-sm">
+                                        <input id="cfg-taxa" type="number" step="0.01" value="${CONFIG.taxa_base || 6}" class="w-full p-3 bg-gray-50 rounded-xl border text-sm">
                                     </div>
                                     <div>
                                         <label class="text-[9px] font-bold text-gray-500">Preço por KM (R$)</label>
-                                        <input id="cfg-preco-km" type="number" step="0.01" value="${CONFIG.preco_km || 2}" class="w-full p-3 bg-gray-50 rounded-xl border text-sm">
+                                        <input id="cfg-preco-km" type="number" step="0.01" value="${CONFIG.preco_km || 2.5}" class="w-full p-3 bg-gray-50 rounded-xl border text-sm">
                                     </div>
                                 </div>
                             </div>
@@ -2612,14 +2773,14 @@
                                     <div class="grid grid-cols-2 gap-2">
                                         <div>
                                             <label class="text-[9px] font-bold text-gray-500">Latitude</label>
-                                            <input id="cfg-lat" type="number" step="any" value="${CONFIG.lat_pizzaria || ''}" class="w-full p-3 bg-gray-50 rounded-xl border text-sm" placeholder="-3.765432">
+                                            <input id="cfg-lat" type="number" step="any" value="${CONFIG.lat_hamburgueria || ''}" class="w-full p-3 bg-gray-50 rounded-xl border text-sm" placeholder="-3.765432">
                                         </div>
                                         <div>
                                             <label class="text-[9px] font-bold text-gray-500">Longitude</label>
-                                            <input id="cfg-lng" type="number" step="any" value="${CONFIG.lng_pizzaria || ''}" class="w-full p-3 bg-gray-50 rounded-xl border text-sm" placeholder="-38.123456">
+                                            <input id="cfg-lng" type="number" step="any" value="${CONFIG.lng_hamburgueria || ''}" class="w-full p-3 bg-gray-50 rounded-xl border text-sm" placeholder="-38.123456">
                                         </div>
                                     </div>
-                                    <div class="text-[8px] text-amber-600 italic">Use Google Maps para obter as coordenadas da sua hamburgueria</div>
+                                    <div class="text-[8px] text-orange-600 italic">Use Google Maps para obter as coordenadas da sua hamburgueria</div>
                                 </div>
                             </div>
                             
@@ -2643,21 +2804,21 @@
                 sec.innerHTML = html;
             } catch (error) {
                 console.error("Erro ao renderizar configurações:", error);
-                sec.innerHTML = `<div class="bg-red-50 text-red-600 p-4 rounded-xl">Erro ao carregar configurações: ${error.message}</div>`;
+                sec.innerHTML = `<div class="bg-orange-50 text-orange-600 p-4 rounded-xl">Erro ao carregar configurações: ${error.message}</div>`;
             }
         }
 
         async function salvarConfig() {
             try {
                 const configAtualizada = {
-                    nome_pizzaria: document.getElementById('cfg-nome').value,
+                    nome_hamburgueria: document.getElementById('cfg-nome').value,
                     whatsapp: document.getElementById('cfg-whatsapp').value,
                     logo_url: document.getElementById('cfg-logo').value,
-                    pedido_minimo: parseFloat(document.getElementById('cfg-minimo').value) || 25,
-                    taxa_base: parseFloat(document.getElementById('cfg-taxa').value) || 5,
-                    preco_km: parseFloat(document.getElementById('cfg-preco-km').value) || 2,
-                    lat_pizzaria: parseFloat(document.getElementById('cfg-lat').value) || null,
-                    lng_pizzaria: parseFloat(document.getElementById('cfg-lng').value) || null,
+                    pedido_minimo: parseFloat(document.getElementById('cfg-minimo').value) || 35,
+                    taxa_base: parseFloat(document.getElementById('cfg-taxa').value) || 6,
+                    preco_km: parseFloat(document.getElementById('cfg-preco-km').value) || 2.5,
+                    lat_hamburgueria: parseFloat(document.getElementById('cfg-lat').value) || null,
+                    lng_hamburgueria: parseFloat(document.getElementById('cfg-lng').value) || null,
                     loja_aberta: document.getElementById('cfg-aberta').checked
                 };
                 
@@ -2668,7 +2829,7 @@
                 
                 // Atualizar UI do cliente se estiver visível
                 updateStatusLojaUI();
-                document.getElementById('cli-nome').innerText = CONFIG.nome_pizzaria;
+                document.getElementById('cli-nome').innerText = CONFIG.nome_hamburgueria;
                 if (CONFIG.logo_url) {
                     document.getElementById('cli-logo').src = CONFIG.logo_url;
                 }
@@ -2690,24 +2851,24 @@
                 let html = `
                     <div class="flex justify-between items-center mb-4">
                         <h3 class="font-bebas text-xl text-gray-800">Promoção do Dia</h3>
-                        <button onclick="abrirEditarPromocao()" class="bg-amber-600 text-white px-4 py-2 rounded-xl text-[10px] font-black uppercase hover:bg-amber-700 transition">Editar Promoção</button>
+                        <button onclick="abrirEditarPromocao()" class="bg-orange-600 text-white px-4 py-2 rounded-xl text-[10px] font-black uppercase hover:bg-orange-700 transition">Editar Promoção</button>
                     </div>
                     
                     <div class="bg-white p-6 rounded-[35px] shadow-lg">
                         <div class="flex items-center justify-between mb-4">
                             <div>
-                                <div class="text-[10px] font-black uppercase tracking-widest text-amber-500">PROMOÇÃO DO DIA</div>
-                                <div class="font-bebas text-2xl text-gray-800">${PROMOCAO.titulo || "COMBO FAMÍLIA 4X"}</div>
-                                <div class="text-sm text-gray-600 mt-1">${PROMOCAO.descricao || "4 Burgers + 4 Batatas + 4 Refris"}</div>
+                                <div class="text-[10px] font-black uppercase tracking-widest text-orange-500">PROMOÇÃO DO DIA</div>
+                                <div class="font-bebas text-2xl text-gray-800">${PROMOCAO.titulo || "COMBO DUPLO"}</div>
+                                <div class="text-sm text-gray-600 mt-1">${PROMOCAO.descricao || "2 Hamburgers + 2 Refris 600ml"}</div>
                             </div>
                             <div class="text-right">
-                                <div class="text-3xl font-black text-green-600">R$ ${Number(PROMOCAO.preco || 89.90).toFixed(2)}</div>
-                                <div class="text-sm line-through text-gray-400">R$ ${Number(PROMOCAO.preco_original || 119.90).toFixed(2)}</div>
+                                <div class="text-3xl font-black text-green-600">R$ ${Number(PROMOCAO.preco || 49.90).toFixed(2)}</div>
+                                <div class="text-sm line-through text-gray-400">R$ ${Number(PROMOCAO.preco_original || 69.90).toFixed(2)}</div>
                             </div>
                         </div>
                         
                         <div class="grid grid-cols-2 gap-4 mt-6">
-                            <div class="bg-amber-50 p-4 rounded-2xl">
+                            <div class="bg-orange-50 p-4 rounded-2xl">
                                 <div class="text-[10px] font-black uppercase text-gray-500">Status</div>
                                 <div class="mt-2">
                                     <label class="switch">
@@ -2718,9 +2879,9 @@
                                 </div>
                             </div>
                             
-                            <div class="bg-amber-50 p-4 rounded-2xl">
+                            <div class="bg-orange-50 p-4 rounded-2xl">
                                 <div class="text-[10px] font-black uppercase text-gray-500">Desconto</div>
-                                <div class="text-2xl font-black text-amber-600 mt-2">
+                                <div class="text-2xl font-black text-orange-600 mt-2">
                                     ${PROMOCAO.preco_original ? Math.round((1 - (PROMOCAO.preco / PROMOCAO.preco_original)) * 100) : '0'}% OFF
                                 </div>
                             </div>
@@ -2728,7 +2889,7 @@
                         
                         <div class="mt-6">
                             <div class="text-[10px] font-black uppercase text-gray-500 mb-2">Imagem da Promoção</div>
-                            <img src="${PROMOCAO.imagem_url || 'https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=800&auto=format&fit=crop&q=80'}" 
+                            <img src="${PROMOCAO.imagem_url || 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&auto=format&fit=crop&q=80'}" 
                                  class="w-full h-48 object-cover rounded-2xl"
                                  onerror="this.src='https://cdn-icons-png.flaticon.com/512/3075/3075977.png'">
                         </div>
@@ -2737,15 +2898,15 @@
                 sec.innerHTML = html;
             } catch (error) {
                 console.error("Erro ao renderizar promoções:", error);
-                sec.innerHTML = `<div class="bg-red-50 text-red-600 p-4 rounded-xl">Erro ao carregar promoções: ${error.message}</div>`;
+                sec.innerHTML = `<div class="bg-orange-50 text-orange-600 p-4 rounded-xl">Erro ao carregar promoções: ${error.message}</div>`;
             }
         }
 
         function abrirEditarPromocao() {
             document.getElementById('promocao-titulo').value = PROMOCAO.titulo || "";
             document.getElementById('promocao-descricao').value = PROMOCAO.descricao || "";
-            document.getElementById('promocao-preco').value = PROMOCAO.preco || 89.90;
-            document.getElementById('promocao-preco-original').value = PROMOCAO.preco_original || 119.90;
+            document.getElementById('promocao-preco').value = PROMOCAO.preco || 49.90;
+            document.getElementById('promocao-preco-original').value = PROMOCAO.preco_original || 69.90;
             document.getElementById('promocao-imagem').value = PROMOCAO.imagem_url || "";
             document.getElementById('promocao-ativa').checked = PROMOCAO.ativa !== false;
             
@@ -2761,8 +2922,8 @@
                 const promocaoAtualizada = {
                     titulo: document.getElementById('promocao-titulo').value,
                     descricao: document.getElementById('promocao-descricao').value,
-                    preco: parseFloat(document.getElementById('promocao-preco').value) || 89.90,
-                    preco_original: parseFloat(document.getElementById('promocao-preco-original').value) || 119.90,
+                    preco: parseFloat(document.getElementById('promocao-preco').value) || 49.90,
+                    preco_original: parseFloat(document.getElementById('promocao-preco-original').value) || 69.90,
                     imagem_url: document.getElementById('promocao-imagem').value,
                     ativa: document.getElementById('promocao-ativa').checked,
                     updated_at: new Date().getTime()
@@ -2807,6 +2968,329 @@
             }
         }
 
+        // ==================== FUNÇÕES DE TAMANHOS ====================
+
+        async function renderTamanhosADM() {
+            const sec = document.getElementById('sec-tamanhos');
+            if (!sec) return;
+            
+            try {
+                await carregarTamanhos();
+                
+                let html = `
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bebas text-xl text-gray-800">Tamanhos de Burger</h3>
+                        <button onclick="novoTamanho()" class="bg-green-600 text-white px-4 py-2 rounded-xl text-[10px] font-black uppercase hover:bg-green-700 transition">+ Novo Tamanho</button>
+                    </div>`;
+                
+                if (TAMANHOS.length === 0) {
+                    html += `<div class="bg-white p-8 rounded-[35px] shadow-sm text-center text-gray-500">Nenhum tamanho cadastrado</div>`;
+                } else {
+                    TAMANHOS.forEach(t => {
+                        html += `
+                        <div class="bg-white p-4 rounded-[25px] shadow-sm mb-3 flex justify-between items-center">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center">
+                                        <span class="text-xl font-black text-orange-600">${t.nome}</span>
+                                    </div>
+                                    <div>
+                                        <div class="font-black text-[11px] uppercase text-gray-800">Tamanho ${t.nome}</div>
+                                        <div class="text-[9px] text-gray-400">${t.descricao || ''}</div>
+                                        <div class="flex gap-2 mt-1">
+                                            <span class="text-[8px] bg-orange-100 text-orange-800 px-2 py-1 rounded-full">Ordem: ${t.ordem || 999}</span>
+                                            <span class="text-[8px] ${t.disponivel !== false ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'} px-2 py-1 rounded-full">${t.disponivel !== false ? 'Disponível' : 'Indisponível'}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-black text-lg text-orange-600 mb-1">R$ ${Number(t.preco || 0).toFixed(2)}</div>
+                                <div class="flex gap-1">
+                                    <button onclick="editarTamanho('${t.id}')" class="bg-orange-100 text-orange-700 p-2 rounded-lg hover:bg-orange-200 transition"><i class="fas fa-edit text-xs"></i></button>
+                                    <button onclick="toggleDisponibilidadeTamanho('${t.id}', ${t.disponivel !== false})" class="bg-gray-100 text-gray-700 p-2 rounded-lg hover:bg-gray-200 transition">
+                                        <i class="fas ${t.disponivel !== false ? 'fa-toggle-on text-green-500' : 'fa-toggle-off text-gray-400'}"></i>
+                                    </button>
+                                    <button onclick="excluirTamanho('${t.id}')" class="bg-orange-100 text-orange-600 p-2 rounded-lg hover:bg-orange-200 transition"><i class="fas fa-trash text-xs"></i></button>
+                                </div>
+                            </div>
+                        </div>`;
+                    });
+                }
+                
+                sec.innerHTML = html;
+            } catch (error) {
+                console.error("Erro ao renderizar tamanhos:", error);
+                sec.innerHTML = `<div class="bg-orange-50 text-orange-600 p-4 rounded-xl">Erro ao carregar tamanhos: ${error.message}</div>`;
+            }
+        }
+
+        async function novoTamanho() {
+            try {
+                const novoTam = {
+                    nome: "M",
+                    descricao: "200g",
+                    preco: 0.00,
+                    ordem: TAMANHOS.length + 1,
+                    disponivel: true
+                };
+                
+                const docRef = await addDoc(collection(db, "tamanhos_burger"), novoTam);
+                alert("Tamanho criado! Edite as informações.");
+                renderTamanhosADM();
+            } catch (error) {
+                console.error("Erro ao criar tamanho:", error);
+                alert("Erro ao criar tamanho!");
+            }
+        }
+
+        async function editarTamanho(id) {
+            try {
+                const tamanho = TAMANHOS.find(t => t.id === id);
+                if (!tamanho) return;
+                
+                document.getElementById('edit-tamanho-nome').value = tamanho.nome || "";
+                document.getElementById('edit-tamanho-descricao').value = tamanho.descricao || "";
+                document.getElementById('edit-tamanho-preco').value = tamanho.preco || 0;
+                document.getElementById('edit-tamanho-ordem').value = tamanho.ordem || TAMANHOS.length + 1;
+                document.getElementById('edit-tamanho-disponivel').checked = tamanho.disponivel !== false;
+                document.getElementById('edit-tamanho-id-hidden').value = id;
+                
+                document.getElementById('modal-editar-tamanho').classList.remove('hidden');
+            } catch (error) {
+                console.error("Erro ao editar tamanho:", error);
+                alert("Erro ao carregar tamanho!");
+            }
+        }
+
+        async function salvarEdicaoTamanho() {
+            try {
+                const id = document.getElementById('edit-tamanho-id-hidden').value;
+                const tamanhoRef = doc(db, "tamanhos_burger", id);
+                
+                await updateDoc(tamanhoRef, {
+                    nome: document.getElementById('edit-tamanho-nome').value,
+                    descricao: document.getElementById('edit-tamanho-descricao').value,
+                    preco: parseFloat(document.getElementById('edit-tamanho-preco').value) || 0,
+                    ordem: parseInt(document.getElementById('edit-tamanho-ordem').value) || TAMANHOS.length + 1,
+                    disponivel: document.getElementById('edit-tamanho-disponivel').checked
+                });
+                
+                fecharModalEditarTamanho();
+                await carregarTamanhos();
+                renderTamanhosADM();
+                alert("Tamanho atualizado com sucesso!");
+            } catch (error) {
+                console.error("Erro ao salvar edição do tamanho:", error);
+                alert("Erro ao salvar edição do tamanho!");
+            }
+        }
+
+        function fecharModalEditarTamanho() {
+            document.getElementById('modal-editar-tamanho').classList.add('hidden');
+        }
+
+        async function toggleDisponibilidadeTamanho(id, atual) {
+            try {
+                const tamanhoRef = doc(db, "tamanhos_burger", id);
+                await updateDoc(tamanhoRef, {
+                    disponivel: !atual
+                });
+                
+                // Atualizar lista local
+                const tamanho = TAMANHOS.find(t => t.id === id);
+                if (tamanho) {
+                    tamanho.disponivel = !atual;
+                }
+                
+                // Feedback visual
+                const btn = event.target.closest('button');
+                if (btn) {
+                    const icon = btn.querySelector('i');
+                    if (icon) {
+                        if (!atual) {
+                            icon.className = "fas fa-toggle-on text-green-500";
+                        } else {
+                            icon.className = "fas fa-toggle-off text-gray-400";
+                        }
+                    }
+                }
+                
+            } catch (error) {
+                console.error("Erro ao alternar disponibilidade do tamanho:", error);
+                alert("Erro ao alterar disponibilidade do tamanho!");
+            }
+        }
+
+        async function excluirTamanho(id) {
+            if (!confirm("Tem certeza que deseja excluir este tamanho?")) {
+                return;
+            }
+            
+            try {
+                await deleteDoc(doc(db, "tamanhos_burger", id));
+                
+                // Remover da lista local
+                TAMANHOS = TAMANHOS.filter(t => t.id !== id);
+                
+                renderTamanhosADM();
+                alert("Tamanho excluído com sucesso!");
+            } catch (error) {
+                console.error("Erro ao excluir tamanho:", error);
+                alert("Erro ao excluir tamanho!");
+            }
+        }
+
+        // ==================== FUNÇÕES DE CARNES, PÃES E ADICIONAIS (NOVO) ====================
+
+        async function renderEspeciaisADM() {
+            const sec = document.getElementById('sec-especiais');
+            if (!sec) return;
+            
+            try {
+                await loadData();
+                
+                const catCarnes = CATS.find(c => c.nome === "Carnes");
+                const catPaes = CATS.find(c => c.nome === "Pães");
+                const catAdicionais = CATS.find(c => c.nome === "Adicionais");
+                
+                // Criar categorias se não existirem
+                if (!catCarnes || !catPaes || !catAdicionais) {
+                    if (!catCarnes) {
+                        await addDoc(collection(db, "categorias"), {
+                            nome: "Carnes",
+                            tipo: "montador",
+                            subtipo: "carne",
+                            ordem: 97
+                        });
+                    }
+                    
+                    if (!catPaes) {
+                        await addDoc(collection(db, "categorias"), {
+                            nome: "Pães",
+                            tipo: "montador",
+                            subtipo: "pao",
+                            ordem: 98
+                        });
+                    }
+                    
+                    if (!catAdicionais) {
+                        await addDoc(collection(db, "categorias"), {
+                            nome: "Adicionais",
+                            tipo: "montador",
+                            subtipo: "adicional",
+                            ordem: 99
+                        });
+                    }
+                    
+                    await loadData(); // Recarregar dados
+                }
+                
+                // Produtos das categorias
+                const carnes = catCarnes ? PRODS.filter(p => p.categoria_id === catCarnes.id) : [];
+                const paes = catPaes ? PRODS.filter(p => p.categoria_id === catPaes.id) : [];
+                const adicionais = catAdicionais ? PRODS.filter(p => p.categoria_id === catAdicionais.id) : [];
+                
+                let html = `
+                    <div class="mb-6">
+                        <h3 class="font-bebas text-xl text-gray-800 mb-4">Carnes, Pães e Adicionais</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- Seção Carnes -->
+                            <div class="bg-white p-4 rounded-[25px] shadow-lg">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h4 class="font-black text-orange-600 uppercase">CARNES</h4>
+                                    <button onclick="novoProdutoEspecial('${catCarnes?.id || ''}')" class="bg-orange-100 text-orange-700 px-3 py-1 rounded-lg text-[10px] font-bold">+ Nova</button>
+                                </div>
+                                
+                                ${carnes.length === 0 ? 
+                                    '<div class="text-center py-8 text-gray-400 text-sm">Nenhuma carne cadastrada</div>' : 
+                                    carnes.map(b => `
+                                        <div class="flex justify-between items-center p-3 border-b border-gray-100">
+                                            <div>
+                                                <div class="font-bold text-sm">${b.nome}</div>
+                                                <div class="text-xs text-gray-500">${b.descricao || ''}</div>
+                                            </div>
+                                            <div class="text-right">
+                                                <div class="font-black text-orange-600">R$ ${Number(b.preco || 0).toFixed(2)}</div>
+                                                <div class="flex gap-1 mt-1">
+                                                    <button onclick="editarProduto('${b.id}')" class="text-orange-500 text-xs"><i class="fas fa-edit"></i></button>
+                                                    <button onclick="excluirProduto('${b.id}')" class="text-orange-500 text-xs"><i class="fas fa-trash"></i></button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    `).join('')
+                                }
+                            </div>
+                            
+                            <!-- Seção Pães -->
+                            <div class="bg-white p-4 rounded-[25px] shadow-lg">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h4 class="font-black text-amber-600 uppercase">PÃES</h4>
+                                    <button onclick="novoProdutoEspecial('${catPaes?.id || ''}')" class="bg-amber-100 text-amber-700 px-3 py-1 rounded-lg text-[10px] font-bold">+ Novo</button>
+                                </div>
+                                
+                                ${paes.length === 0 ? 
+                                    '<div class="text-center py-8 text-gray-400 text-sm">Nenhum pão cadastrado</div>' : 
+                                    paes.map(a => `
+                                        <div class="flex justify-between items-center p-3 border-b border-gray-100">
+                                            <div>
+                                                <div class="font-bold text-sm">${a.nome}</div>
+                                                <div class="text-xs text-gray-500">${a.descricao || ''}</div>
+                                            </div>
+                                            <div class="text-right">
+                                                <div class="font-black text-amber-600">R$ ${Number(a.preco || 0).toFixed(2)}</div>
+                                                <div class="flex gap-1 mt-1">
+                                                    <button onclick="editarProduto('${a.id}')" class="text-amber-500 text-xs"><i class="fas fa-edit"></i></button>
+                                                    <button onclick="excluirProduto('${a.id}')" class="text-amber-500 text-xs"><i class="fas fa-trash"></i></button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    `).join('')
+                                }
+                            </div>
+                            
+                            <!-- Seção Adicionais -->
+                            <div class="bg-white p-4 rounded-[25px] shadow-lg">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h4 class="font-black text-blue-600 uppercase">ADICIONAIS</h4>
+                                    <button onclick="novoProdutoEspecial('${catAdicionais?.id || ''}')" class="bg-blue-100 text-blue-700 px-3 py-1 rounded-lg text-[10px] font-bold">+ Novo</button>
+                                </div>
+                                
+                                ${adicionais.length === 0 ? 
+                                    '<div class="text-center py-8 text-gray-400 text-sm">Nenhum adicional cadastrado</div>' : 
+                                    adicionais.map(a => `
+                                        <div class="flex justify-between items-center p-3 border-b border-gray-100">
+                                            <div>
+                                                <div class="font-bold text-sm">${a.nome}</div>
+                                                <div class="text-xs text-gray-500">${a.descricao || ''}</div>
+                                            </div>
+                                            <div class="text-right">
+                                                <div class="font-black text-blue-600">R$ ${Number(a.preco || 0).toFixed(2)}</div>
+                                                <div class="flex gap-1 mt-1">
+                                                    <button onclick="editarProduto('${a.id}')" class="text-blue-500 text-xs"><i class="fas fa-edit"></i></button>
+                                                    <button onclick="excluirProduto('${a.id}')" class="text-blue-500 text-xs"><i class="fas fa-trash"></i></button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    `).join('')
+                                }
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 text-xs text-gray-500 italic">
+                            <p>💡 <strong>Dica:</strong> As carnes, pães e adicionais aparecem automaticamente no montador de burger.</p>
+                            <p>Para produtos normais do cardápio, use a aba "Produtos".</p>
+                        </div>
+                    </div>`;
+                
+                sec.innerHTML = html;
+            } catch (error) {
+                console.error("Erro ao renderizar especiais:", error);
+                sec.innerHTML = `<div class="bg-orange-50 text-orange-600 p-4 rounded-xl">Erro: ${error.message}</div>`;
+            }
+        }
+
         // ==================== FUNÇÕES ADICIONAIS ====================
 
         function aplicarCupom() {
@@ -2824,7 +3308,7 @@
             
             vCUPOM = Number(cupom.valor || 0);
             document.getElementById('div-desconto-txt').classList.remove('hidden');
-            document.getElementById('txt-val-cupom').innerText = `- R$ ${vCUPOM.toFixed(2)}`;
+            document.getElementById('txt-val-cupom').innerText = `Cupom: -R$ ${vCUPOM.toFixed(2)}`;
             document.getElementById('f-cupom').value = "";
             document.getElementById('f-cupom').placeholder = `Cupom ${codigo} aplicado!`;
             renderCheckoutTotal();
@@ -2848,8 +3332,8 @@
         window.fecharCheckout = fecharCheckout;
         window.setModoConsumo = setModoConsumo;
         window.abrirCheckout = abrirCheckout;
-        window.abrirMontador = abrirMontador;
-        window.fecharMontador = fecharMontador;
+        window.abrirMontadorBurger = abrirMontadorBurger;
+        window.fecharMontadorBurger = fecharMontadorBurger;
         window.carregarAcompanhamento = carregarAcompanhamento;
         window.updateStatusLojaUI = updateStatusLojaUI;
         window.aplicarCupom = aplicarCupom;
@@ -2859,15 +3343,12 @@
         window.fecharDetalhesProduto = fecharDetalhesProduto;
         window.removeCartCheckout = removeCartCheckout;
 
-        // Funções do montador
-        window.selecionarPao = selecionarPao;
+        // Funções do montador de burger
+        window.selecionarTamanho = selecionarTamanho;
         window.selecionarCarne = selecionarCarne;
-        window.toggleQueijo = toggleQueijo;
-        window.toggleAdicional = toggleAdicional;
-        window.toggleMolho = toggleMolho;
-        window.avancarEtapa = avancarEtapa;
-        window.voltarEtapa = voltarEtapa;
-        window.finalizarMontador = finalizarMontador;
+        window.selecionarPao = selecionarPao;
+        window.toggleAdicionalBurger = toggleAdicionalBurger;
+        window.finalizarBurgerMontado = finalizarBurgerMontado;
 
         // Funções do painel ADM
         window.switchTab = switchTab;
@@ -2892,6 +3373,19 @@
         window.fecharModalPromocao = fecharModalPromocao;
         window.salvarPromocao = salvarPromocao;
         window.toggleStatusPromocao = toggleStatusPromocao;
+
+        // Funções de tamanhos
+        window.novoTamanho = novoTamanho;
+        window.editarTamanho = editarTamanho;
+        window.salvarEdicaoTamanho = salvarEdicaoTamanho;
+        window.fecharModalEditarTamanho = fecharModalEditarTamanho;
+        window.toggleDisponibilidadeTamanho = toggleDisponibilidadeTamanho;
+        window.excluirTamanho = excluirTamanho;
+
+        // Funções de carnes, pães e adicionais
+        window.novoProdutoEspecial = novoProdutoEspecial;
+        window.renderProdutosADM = renderProdutosADM;
+        window.renderEspeciaisADM = renderEspeciaisADM;
 
         // Iniciar quando o DOM estiver carregado
         if (document.readyState === 'loading') {
